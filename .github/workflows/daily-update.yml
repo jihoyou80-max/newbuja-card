@@ -1,0 +1,46 @@
+name: 시세판 매일 자동 갱신 (07:30 KST)
+
+on:
+  schedule:
+    - cron: '30 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bizcard-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 실거래가 받아 명함에 반영
+        env:
+          MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
+        run: python3 scripts/update_prices.py --fetch --render
+
+      - name: 명함과 데이터가 같은지 확인
+        run: python3 scripts/update_prices.py --check
+
+      - name: 바뀐 게 있으면 커밋
+        run: |
+          if git diff --quiet -- data/prices.json index.html pyo.html; then
+            echo "변동 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git config user.name "bizcard-bot"
+          git config user.email "bizcard-bot@users.noreply.github.com"
+          git add data/prices.json index.html pyo.html
+          git commit -m "시세 자동 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git push
