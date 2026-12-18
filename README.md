@@ -9,11 +9,13 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 유지호 대표 명함 (사이트 첫 화면 `/`) |
-| `pyo.html` | 표정화 대표 명함 (`/pyo.html`, `/pyo`, `/jeonghwa` 로도 열림) |
+| `pyo.html` | 표정화 대표 명함 (`/pyo`, `/jeonghwa` 로도 열림) |
+| `pay-you.html` | NEW부자부동산(유지호) 계좌이체 안내 (`/pay-you`) |
+| `pay-pyo.html` | 부자부동산(표정화) 계좌이체 안내 (`/pay-pyo`) |
 | `portrait.jpg`, `portrait-pyo.jpg` | 명함 앞면 증명사진 |
 | `og.jpg`, `og-pyo.jpg` | 카카오톡·문자로 링크를 보낼 때 뜨는 미리보기 이미지 (1200×630) |
 | `favicon.svg` | 브라우저 탭 아이콘 |
-| `vercel.json` | 주소 정리(`/pyo` 등)와 캐시 설정 |
+| `vercel.json` | 주소 정리(`cleanUrls`: `/pyo`, `/pay-you`, `/pay-pyo`), 별칭(`/jeonghwa`, `/card`)과 캐시 설정 |
 | `data/prices.json` | **시세판의 단일 원본 데이터** (아래 설명) |
 | `scripts/update_prices.py` | 이 데이터로 명함 HTML을 다시 그리고, 국토부 API로 데이터를 갱신하는 스크립트 |
 | `.github/workflows/daily-update.yml` | 매일 07:30 자동 갱신 워크플로우 |
@@ -35,6 +37,8 @@
 3. 배포되면 `https://<프로젝트이름>.vercel.app` 주소가 생깁니다.
    - 유지호 대표 명함: `https://<프로젝트이름>.vercel.app/`
    - 표정화 대표 명함: `https://<프로젝트이름>.vercel.app/pyo`
+   - 유지호 계좌 안내: `https://<프로젝트이름>.vercel.app/pay-you`
+   - 표정화 계좌 안내: `https://<프로젝트이름>.vercel.app/pay-pyo`
 
 배포 후 `index.html`·`pyo.html` 의 `og:image` 값을 `https://<프로젝트이름>.vercel.app/og.jpg` 처럼
 **전체 주소**로 바꿔 두면 카카오톡 미리보기 그림이 확실히 뜹니다. (지금은 상대 경로라 일부 앱에서만 뜹니다.)

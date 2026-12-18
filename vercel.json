@@ -1,20 +1,29 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/card.html", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/card", "destination": "/index.html" },
-    { "source": "/card.html", "destination": "/index.html" },
-    { "source": "/pyo", "destination": "/pyo.html" },
-    { "source": "/jeonghwa", "destination": "/pyo.html" }
+    { "source": "/card", "destination": "/index" },
+    { "source": "/jeonghwa", "destination": "/pyo" }
   ],
   "headers": [
     {
-      "source": "/index.html",
+      "source": "/",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
-      "source": "/pyo.html",
+      "source": "/pyo",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/pay-you",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/pay-pyo",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
