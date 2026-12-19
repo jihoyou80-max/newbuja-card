@@ -43,26 +43,26 @@ COMPLEXES = {
     "ep": dict(aliases=["석수e-편한세상", "석수e편한세상"], umd=["석수동"],
                areas={"24평형": (59.0, 61.0), "32평형": (84.0, 86.0), "42평형": (113.0, 116.0)}),
     "gn": dict(aliases=["석수경남아너스빌", "경남아너스빌"], umd=["석수동"],
-               areas={"25평형": (55.0, 57.5), "33평형": (78.0, 81.0), "47평형": (120.0, 123.0)}),
+               areas={"25평형": (55.0, 57.5), "32평형": (78.0, 79.8), "33평형": (79.8, 81.5), "42평형": (106.5, 109.0), "47평형": (120.0, 123.0)}),
     "art": dict(aliases=["아르테자이"], umd=["안양동"],
-                areas={"25평형": (59.0, 61.0), "26평형": (62.0, 64.9), "35평형": (84.0, 86.0)}),
+                areas={"16평형": (39.0, 40.5), "20평형": (49.0, 50.5), "24평형": (59.0, 61.0), "26평형": (62.0, 64.9), "31평형": (75.0, 77.5), "35평형": (84.0, 86.0)}),
     "ds": dict(aliases=["두산위브더아티움"], umd=["안양동"],
-               areas={"24평형": (59.0, 61.0), "30평형": (73.0, 76.0), "34평형": (84.0, 86.0)}),
+               areas={"16평형": (39.0, 41.0), "19평형": (46.0, 48.0), "24평형": (59.0, 61.0), "30평형": (73.0, 76.0), "34평형": (84.0, 86.0)}),
     "dj": dict(aliases=["대주파크빌"], umd=["석수동"],
                areas={"24평형": (59.0, 61.0), "33평형": (84.0, 86.0)}),
     "jk": dict(aliases=["안양구룡주공그린빌", "주공그린빌"], umd=["석수동"],
-               areas={"23평형": (52.0, 54.5), "32평형": (84.0, 86.0)}),
+               areas={"22평형": (52.0, 54.5), "23평형": (59.0, 61.0), "31평형": (79.5, 82.0), "32평형": (84.0, 86.0), "42평형": (107.0, 110.0)}),
     "hd": dict(aliases=["관악산현대홈타운", "현대홈타운"], umd=["석수동"],
                areas={"26평형": (58.5, 61.0), "35평형": (84.0, 86.0)}),
     "ia": dict(aliases=["관악역이안", "석수이안"], umd=["석수동"],
-               areas={"33평형": (84.0, 86.0), "45평형": (120.0, 123.0)}),
+               areas={"25평형": (59.0, 61.0), "33평형": (84.0, 86.0), "45평형": (120.0, 123.0)}),
 }
 ORDER = ["ep", "gn", "art", "ds", "dj", "jk", "hd", "ia"]
 
 BASE_TRADE = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev"
 BASE_RENT = "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent"
 MAX_ROWS = 6          # 평형당 최대 표시 건수
-MONTHS_BACK = 3       # 직전 거래를 찾기 위해 거슬러 볼 개월 수
+MONTHS_BACK = 36      # 직전 거래를 찾기 위해 거슬러 볼 개월 수 — 거래가 드문 평형(주공그린빌 42평형 매매 직전 2024.05, 31평형 2024.07, 경남 42평형 전세 직전 2025.05)의 직전 거래까지 잡도록 3년치를 본다
 
 CHEV = ('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>')
@@ -391,7 +391,9 @@ def pick(rows, cfg):
         if (it.get("cdealType") or "").upper() == "O":       # 해제된 거래 제외
             continue
         n = (it.get("aptNm") or "").replace(" ", "")
-        if not any(a in n or n in a for a in cfg["aliases"]):
+        # 별칭이 단지 이름 안에 들어 있는지만 본다. 반대 방향(n in 별칭)까지 허용하면
+        # 이름이 짧은 다른 단지(예: 석수동 '석수')가 '석수이안·석수경남아너스빌' 별칭에 걸려 들어온다.
+        if not any(a in n for a in cfg["aliases"]):
             continue
         if cfg["umd"] and (it.get("umdNm") or "").replace(" ", "") not in cfg["umd"]:
             continue
