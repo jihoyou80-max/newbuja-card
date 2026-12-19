@@ -3,7 +3,7 @@
 """명함 시세판 갱신 스크립트 — data/prices.json 하나로 index.html·pyo.html 두 명함을 다시 그린다.
 
 쓰임
-  python3 scripts/update_prices.py --fetch --render   # 국토부 실거래가 받아 prices.json 갱신 후 명함 HTML 반영
+  python3 scripts/update_prices.py --fetch --render   # 국토부 실거래가 받아 prices.json·history.json 갱신 후 명함 HTML 반영
   python3 scripts/update_prices.py --render           # prices.json 그대로 명함 HTML만 다시 그림
   python3 scripts/update_prices.py --check            # 명함 HTML이 prices.json과 같은지 검사(다르면 exit 1)
   python3 scripts/update_prices.py --probe 202612     # 41171(안양 만안구) 단지 이름 목록 출력(별칭 맞출 때)
@@ -13,6 +13,8 @@
   * prices.json은 사람(피클)이 직접 고쳐도 되는 파일이다. 스크립트는 정해진 칸만 바꾼다.
     - 단지/평형의 label·spec(타입 표기 포함)은 건드리지 않는다.
     - 거래 목록(sale/jeon), 직전 거래(prev), 표시 기간(win), 조회 기준일(as_of)만 갱신한다.
+  * 전세(jeon)에는 월세 계약(monthlyRent > 0)을 넣지 않는다. (국토부 RTMSDataSvcAptRent 응답 필드 monthlyRent)
+  * --fetch 는 새 매매 실거래를 data/history.json(매매 전용 전체 기간 그래프용)에 중복 없이 누적한다.
   * 표준 라이브러리만 쓴다(추가 설치 없음).
 """
 import argparse
@@ -28,6 +30,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "prices.json")
+HISTORY = os.path.join(ROOT, "data", "history.json")
 PAGES = ["index.html", "pyo.html"]
 TZ_SEOUL = dt.timezone(dt.timedelta(hours=9))
 
@@ -37,9 +40,9 @@ TZ_SEOUL = dt.timezone(dt.timedelta(hours=9))
 # areas: 평형 라벨 -> (전용면적 하한, 상한) ㎡
 LAWD_CD = "41171"  # 경기도 안양시 만안구
 COMPLEXES = {
-    "ep": dict(aliases=["석수e편한세상", "e편한세상"], umd=["석수동"],
+    "ep": dict(aliases=["석수e-편한세상", "석수e편한세상"], umd=["석수동"],
                areas={"24평형": (59.0, 61.0), "32평형": (84.0, 86.0), "42평형": (113.0, 116.0)}),
-    "gn": dict(aliases=["경남아너스빌"], umd=["석수동"],
+    "gn": dict(aliases=["석수경남아너스빌", "경남아너스빌"], umd=["석수동"],
                areas={"25평형": (55.0, 57.5), "33평형": (78.0, 81.0), "47평형": (120.0, 123.0)}),
     "art": dict(aliases=["아르테자이"], umd=["안양동"],
                 areas={"25평형": (59.0, 61.0), "26평형": (62.0, 64.9), "35평형": (84.0, 86.0)}),
@@ -60,6 +63,9 @@ BASE_TRADE = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSData
 BASE_RENT = "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent"
 MAX_ROWS = 6          # 평형당 최대 표시 건수
 MONTHS_BACK = 3       # 직전 거래를 찾기 위해 거슬러 볼 개월 수
+
+CHEV = ('<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>')
 
 
 # ---------------------------------------------------------------- HTML 그리기
@@ -90,15 +96,65 @@ def col_html(kind, rows, prev, shared=False):
     return '<div class="col">%s%s</div>' % (head, body)
 
 
-def area_html(a):
+def _area_id(key, label):
+    m = re.match(r"(\d+)", label or "")
+    return "%s%s" % (key, m.group(1) if m else re.sub(r"\W", "", label or ""))
+
+
+def _panel_html(aid, label):
+    return (
+        '<button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chart%(id)s">'
+        '<span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span>%(chev)s</button>'
+        '<div class="ch-panel" id="chart%(id)s" hidden>'
+        '<div class="ch-card">'
+        '<div class="ch-head">'
+        '<div class="ch-sum">'
+        '<p class="ch-k" data-k>최근 평균</p>'
+        '<p class="ch-v"><b data-v>–</b><span data-d>–</span></p>'
+        '<p class="ch-n" data-n></p>'
+        '</div>'
+        '<div class="seg" role="tablist" aria-label="기간 선택">'
+        '<button type="button" role="tab" data-period="1y" aria-selected="false">1년</button>'
+        '<button type="button" role="tab" data-period="3y" aria-selected="true">3년</button>'
+        '<button type="button" role="tab" data-period="all" aria-selected="false">전체</button>'
+        '</div>'
+        '</div>'
+        '<svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="%(label)s 매매 실거래 월 평균 추이"></svg>'
+        '<div class="ch-legend">'
+        '<span class="lg"><i class="ln"></i>월 평균</span>'
+        '<span class="lg"><i class="dot"></i>개별 거래</span>'
+        '<span class="src">국토부 매매 실거래</span>'
+        '</div>'
+        '</div>'
+        '<div class="deals">'
+        '<div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div>'
+        '<ul class="deal-grid"></ul>'
+        '<p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p>'
+        '</div>'
+        '</div>'
+        % {"id": aid, "label": label, "chev": CHEV})
+
+
+def area_html(a, key=None, lo=0.0, hi=999.0):
     both_empty = not a.get("sale") and not a.get("jeon")
-    note = ('<p class="noneline">최근 1개월 매매·전세 실거래 없음</p>' if both_empty else "")
-    return ('<div class="area"><div class="area-top"><b>%s</b><span class="spec">%s</span>'
-            '<span class="win">%s</span></div>%s<div class="tx2">%s%s</div></div>'
-            % (a["label"], a["spec"], a.get("win", ""),
-               note,
-               col_html("sale", a.get("sale") or [], a.get("sale_prev", ""), both_empty),
-               col_html("jeon", a.get("jeon") or [], a.get("jeon_prev", ""), both_empty)))
+    note = '<p class="noneline">최근 1개월 매매·전세 실거래 없음</p>' if both_empty else ""
+    aid = _area_id(key or "", a["label"])
+    attrs = ''
+    if key:
+        attrs = ' data-cx="%s" data-label="%s" data-lo="%s" data-hi="%s"' % (key, a["label"], ("%g" % lo), ("%g" % hi))
+        if str(a.get("win", "")).startswith("최근 1개월 없음"):
+            attrs += ' data-stale="1"'
+    head = ('<div class="area-top">'
+            '<div class="at-head"><b>%s</b><span class="chips" data-chips></span></div>'
+            '<div class="spark" data-spark aria-hidden="true"></div>'
+            '<div class="specrow"><span class="spec">%s</span><span class="win">%s</span></div>'
+            '</div>'
+            % (a["label"], a["spec"], a.get("win", "")))
+    return ('<div class="area"%s>%s%s<div class="tx2">%s%s</div>%s%s</div>'
+            % (attrs, head, note,
+               col_html("sale", a.get("sale") or [], a.get("sale_prev") or "", both_empty),
+               col_html("jeon", a.get("jeon") or [], a.get("jeon_prev") or "", both_empty),
+               _panel_html(aid, a["label"]), ""))
 
 
 def _find_article(html, key):
@@ -123,13 +179,19 @@ def render_page(html, data):
         cx = data["complexes"].get(key)
         if not cx:
             continue
+        cfg = COMPLEXES.get(key, {})
+        bands = cfg.get("areas", {})
         start, end = _find_article(html, key)
         inner = html[start:end]
-        cut = inner.find('<div class="area">')
+        cut = inner.find('<div class="area"')
         if cut < 0:
             raise ValueError("평형 블록을 찾지 못했습니다: %s" % key)
         head = inner[:cut].rstrip()
-        new_inner = head + "\n" + "".join(area_html(a) for a in cx["areas"]) + "\n        "
+        areas_html = []
+        for a in cx["areas"]:
+            lo, hi = bands.get(a["label"], (0.0, 999.0))
+            areas_html.append(area_html(a, key, lo, hi))
+        new_inner = head + "\n" + "".join(areas_html) + "\n        "
         html = html[:start] + new_inner + html[end:]
 
     # 조회 기준 스탬프
@@ -137,7 +199,8 @@ def render_page(html, data):
                   lambda m: m.group(1) + dotted + m.group(2), html, count=1)
 
     # 자료 안내 문구의 날짜
-    html = re.sub(r"교차 확인 · [0-9.\~ ]+ 조회\.", "교차 확인 · %s 조회." % dotted, html, count=1)
+    html = re.sub(r"교차 확인 · [0-9.\~ ]+ 조회\.",
+                  "교차 확인 · %s 조회." % dotted, html, count=1)
     html = re.sub(r"기간은 최근 1개월\([0-9.]+\~[0-9.]+\)",
                   "기간은 최근 1개월(%s~%s)" % (p_from, p_to), html, count=1)
     html = re.sub(r"11월 전체\([0-9.]+\~[0-9.]+\)",
@@ -198,6 +261,17 @@ def _local(tag):
     return tag.split("}")[-1]
 
 
+def _fix_text(s):
+    """국토부 상세 API(Dev)가 한글을 \\xNN 이스케이프로 보내는 것을 복원한다."""
+    if "\\x" in s:
+        try:
+            return (s.encode("latin1", "backslashreplace").decode("unicode_escape")
+                    .encode("latin1").decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            return s
+    return s
+
+
 def _items(raw):
     """XML 또는 JSON 응답에서 item 목록만 뽑는다."""
     text = raw.decode("utf-8", "replace").strip()
@@ -223,7 +297,7 @@ def _items(raw):
     for el in root.iter():
         if _local(el.tag) != "item":
             continue
-        out.append({_local(c.tag): (c.text or "").strip() for c in el})
+        out.append({_local(c.tag): _fix_text((c.text or "").strip()) for c in el})
     return out
 
 
@@ -272,9 +346,22 @@ def _date_of(it):
         return None
 
 
+def _monthly_rent(it):
+    """월세 계약 여부 — RTMSDataSvcAptRent 응답의 monthlyRent(월세금액)가 0보다 크면 월세."""
+    for k in ("monthlyRent", "monthlyRentAmount", "monthlyRentManwon"):
+        v = str(it.get(k) or "").replace(",", "").strip()
+        if v in ("", "0", "-"):
+            continue
+        try:
+            if float(v) > 0:
+                return True
+        except ValueError:
+            return True
+    return False
+
+
 def _is_monthly(it):
-    m = (it.get("monthlyRentAmount") or "0").replace(",", "").strip()
-    return m not in ("", "0")
+    return _monthly_rent(it)
 
 
 def month_list(today, back=MONTHS_BACK):
@@ -320,28 +407,33 @@ def pick(rows, cfg):
 
 
 def build_areas(old_areas, cfg, trade, rent, today):
-    """기존 평형 틀(label·spec)은 그대로 두고 거래 칸만 새로 채운다."""
-    start = today - dt.timedelta(days=30)
+    """기존 평형 틀(label·spec)은 그대로 두고 거래 칸만 새로 채운다.
 
-    def rows_for(items, lo, hi, kind):
+    표시 기간: 이번 달 거래가 있으면 최근 1개월(오늘-30일 ~ 오늘),
+    이번 달 거래가 없으면 지난달 1일 ~ 오늘(‘11월 전체’).
+    전세(jeon)에는 월세 계약(monthlyRent > 0)을 넣지 않는다.
+    """
+    prev_month_first = (today.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+
+    def rows_for(items, lo, hi, kind, start, end):
         sel = []
         for d, area, it in items:
             if not (lo <= area <= hi):
                 continue
-            if not (start <= d <= today):
+            if not (start <= d <= end):
                 continue
-            if kind == "jeon" and _is_monthly(it):    # 월세는 시세판에서 제외
+            if kind == "jeon" and _monthly_rent(it):    # 월세는 시세판에서 제외
                 continue
             sel.append((d, it))
         sel.sort(key=lambda x: x[0], reverse=True)
         return sel[:MAX_ROWS]
 
-    def prev_for(items, lo, hi, kind):
+    def prev_for(items, lo, hi, kind, start):
         sel = []
         for d, area, it in items:
             if not (lo <= area <= hi) or d >= start:
                 continue
-            if kind == "jeon" and _is_monthly(it):
+            if kind == "jeon" and _monthly_rent(it):
                 continue
             sel.append((d, it))
         if not sel:
@@ -350,9 +442,9 @@ def build_areas(old_areas, cfg, trade, rent, today):
         amt = it.get("deposit") if kind == "jeon" else it.get("dealAmount")
         return "%s · %s · %s층" % (d.strftime("%y.%m.%d"), _won(amt), it.get("floor") or "?")
 
-    def fmt(items, lo, hi, kind):
+    def fmt(items, lo, hi, kind, start, end):
         out = []
-        for d, it in rows_for(items, lo, hi, kind):
+        for d, it in rows_for(items, lo, hi, kind, start, end):
             if kind == "sale":
                 amt, tag = it.get("dealAmount"), ""
             else:
@@ -363,21 +455,86 @@ def build_areas(old_areas, cfg, trade, rent, today):
                         "floor": "%s층" % (it.get("floor") or "?"), "tag": tag})
         return out
 
+    def in_month(items, lo, hi, kind, start, end):
+        for d, area, it in items:
+            if not (lo <= area <= hi) or not (start <= d <= end):
+                continue
+            if kind == "jeon" and _monthly_rent(it):
+                continue
+            return True
+        return False
+
     areas = []
     for a in old_areas:
         lo, hi = cfg["areas"].get(a["label"], (0.0, 999.0))
-        sale = fmt(trade, lo, hi, "sale")
-        jeon = fmt(rent, lo, hi, "jeon")
+        cur_first = today.replace(day=1)
+        has_cur = (in_month(trade, lo, hi, "sale", cur_first, today)
+                   or in_month(rent, lo, hi, "jeon", cur_first, today))
+        if has_cur:
+            start, end = today - dt.timedelta(days=30), today
+        else:
+            start, end = prev_month_first, today
+        sale = fmt(trade, lo, hi, "sale", start, end)
+        jeon = fmt(rent, lo, hi, "jeon", start, end)
         if not sale and not jeon:
             win = "최근 1개월 없음"
-        elif any(int(r["date"].split(".")[0]) == today.month for r in sale + jeon):
+            start = today - dt.timedelta(days=30)
+        elif has_cur or any(int(r["date"].split(".")[0]) == today.month for r in sale + jeon):
             win = "%d.%02d~%d.%02d" % (start.month, start.day, today.month, today.day)
         else:
             win = "%d월 전체" % start.month
         areas.append(dict(a, win=win, sale=sale, jeon=jeon,
-                          sale_prev=prev_for(trade, lo, hi, "sale"),
-                          jeon_prev=prev_for(rent, lo, hi, "jeon")))
+                          sale_prev=prev_for(trade, lo, hi, "sale", start),
+                          jeon_prev=prev_for(rent, lo, hi, "jeon", start)))
     return areas
+
+
+def _hist_record(d, it):
+    return [int(d.strftime("%Y%m%d")),
+            int(str(it.get("dealAmount") or "0").replace(",", "").strip() or 0),
+            int(round(float(it.get("excluUseAr") or 0) * 100)),
+            int(str(it.get("floor") or "0").strip() or 0)]
+
+
+def update_history(trade, today):
+    """이번에 받은 매매 실거래를 data/history.json 에 중복 없이 누적한다(해제·직거래 제외)."""
+    if not os.path.exists(HISTORY):
+        print("[history] data/history.json 이 없어 누적을 건너뜁니다.")
+        return False
+    try:
+        h = json.load(open(HISTORY, encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print("[history] 읽기 실패 — 기존 파일 유지 (%s)" % e)
+        return False
+    cxmap = h.get("complexes") or {}
+    added_total = 0
+    for key in ORDER:
+        cfg = COMPLEXES[key]
+        old = cxmap.get(key) or []
+        have = set(tuple(r) for r in old)
+        new = []
+        for d, area, it in pick(trade, cfg):
+            if (it.get("dealingGbn") or "").strip() == "직거래":
+                continue
+            r = _hist_record(d, it)
+            t = tuple(r)
+            if t in have or r[1] <= 0 or r[2] <= 0:
+                continue
+            have.add(t)
+            new.append(r)
+        if new:
+            merged = sorted(old + new)
+            cxmap[key] = merged
+            added_total += len(new)
+            print("[history] %s +%d건 (총 %d건)" % (key, len(new), len(merged)))
+    if added_total:
+        h["as_of"] = today.isoformat()
+        h.setdefault("range", {})["to"] = today.isoformat()
+        with open(HISTORY, "w", encoding="utf-8") as f:
+            json.dump(h, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+    print("[history] 누적 %d건 — %s" % (added_total, HISTORY))
+    return added_total > 0
 
 
 def do_fetch(data):
@@ -428,6 +585,7 @@ def do_fetch(data):
     data["period"] = {"from": (today - dt.timedelta(days=30)).isoformat(), "to": today.isoformat()}
     data["updated_by"] = "scripts/update_prices.py (국토교통부 실거래가 공개 API)"
     print("[fetch] prices.json 갱신 완료 — %s 기준 %d건" % (data["as_of"], rows_total))
+    update_history(trade, today)
     return True
 
 

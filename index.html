@@ -63,6 +63,22 @@
     --sign-shadow:0 12px 24px -16px rgba(76,30,106,.55), inset 0 1px 0 rgba(255,255,255,.26), inset 0 0 0 1px rgba(255,255,255,.10);
     --shadow:0 26px 60px -34px rgba(52,26,80,.42), 0 2px 8px rgba(52,26,80,.06);
     --radius:22px;
+    /* 경기도 인증 배지 — 골드(안심 부동산) / 퍼플(안전전세 지킴이) */
+    --cert-gold-bg1:#FFFCF4;
+    --cert-gold-bg2:#F8EBCB;
+    --cert-gold-line:rgba(176,128,36,.50);
+    --cert-gold-ink:#4B3407;
+    --cert-gold-ico:#9A6E17;
+    --cert-gold-ico-ink:#FFFFFF;
+    --cert-ai-bg1:#96691A;
+    --cert-ai-bg2:#7A550C;
+    --cert-ai-ink:#FFFFFF;
+    --cert-pur-bg1:#FBF8FF;
+    --cert-pur-bg2:#EDE1F9;
+    --cert-pur-line:rgba(116,55,149,.42);
+    --cert-pur-ink:#2B1542;
+    --cert-pur-ico:#743795;
+    --cert-pur-ico-ink:#FFFFFF;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -103,6 +119,21 @@
       --hair:rgba(196,155,224,.30);
       --sign-shadow:0 12px 24px -16px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.10);
       --shadow:0 26px 60px -34px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.4);
+      --cert-gold-bg1:rgba(232,200,120,.14);
+      --cert-gold-bg2:rgba(232,200,120,.07);
+      --cert-gold-line:rgba(232,200,120,.38);
+      --cert-gold-ink:#F6E4B4;
+      --cert-gold-ico:#E8C878;
+      --cert-gold-ico-ink:#1E1529;
+      --cert-ai-bg1:#E8C878;
+      --cert-ai-bg2:#D2AC55;
+      --cert-ai-ink:#2A1C02;
+      --cert-pur-bg1:rgba(196,155,224,.15);
+      --cert-pur-bg2:rgba(196,155,224,.07);
+      --cert-pur-line:rgba(196,155,224,.36);
+      --cert-pur-ink:#F3EAFC;
+      --cert-pur-ico:#C39BE0;
+      --cert-pur-ico-ink:#1E1529;
     }
     .pf img{mix-blend-mode:normal}
   }
@@ -183,7 +214,7 @@
 
   .pf{
     width:126px;height:126px;
-    margin:20px auto 0;
+    margin:14px auto 0;
     border-radius:50%;
     padding:3px;
     background:linear-gradient(160deg, var(--lav-2) 0%, var(--lav) 52%, var(--lav-2) 100%);
@@ -205,13 +236,13 @@
   .logo{
     display:block;
     width:38px;height:38px;
-    margin:14px auto 0;
+    margin:11px auto 0;
     color:var(--accent);
   }
   .logo svg{display:block;width:100%;height:100%}
 
   .firm{
-    margin:9px 0 0;
+    margin:8px 0 0;
     text-align:center;
     font-size:20.5px;
     font-weight:800;
@@ -228,9 +259,44 @@
     text-transform:uppercase;
   }
 
+  /* 경기도 인증 배지 2종 */
+  .certs{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+    gap:6px;margin:9px auto 0;padding:0 2px;
+  }
+  .cert{
+    display:inline-flex;align-items:center;gap:4px;
+    min-height:22px;padding:3px 8px 3px 5px;
+    border-radius:999px;
+    font-size:10.5px;font-weight:700;line-height:1.15;letter-spacing:-0.02em;
+    white-space:nowrap;
+  }
+  .cert svg{display:block;width:12px;height:12px;flex:0 0 auto}
+  .cert-tx{display:inline-flex;align-items:center;gap:4px;min-width:0}
+  .cert-ai{
+    display:inline-block;padding:1.5px 4.5px;
+    border-radius:999px;
+    background:linear-gradient(160deg,var(--cert-ai-bg1),var(--cert-ai-bg2));
+    color:var(--cert-ai-ink);
+    font-style:normal;font-size:8px;font-weight:800;letter-spacing:.005em;line-height:1.25;
+  }
+  .cert-gold{
+    color:var(--cert-gold-ink);
+    background:linear-gradient(180deg,var(--cert-gold-bg1),var(--cert-gold-bg2));
+    box-shadow:inset 0 0 0 1px var(--cert-gold-line), 0 6px 12px -10px rgba(120,84,12,.55);
+  }
+  .cert-gold > svg{color:var(--cert-gold-ico)}
+  .cert-gold .cert-ai{box-shadow:inset 0 0 0 1px rgba(70,46,4,.18)}
+  .cert-pur{
+    color:var(--cert-pur-ink);
+    background:linear-gradient(180deg,var(--cert-pur-bg1),var(--cert-pur-bg2));
+    box-shadow:inset 0 0 0 1px var(--cert-pur-line), 0 6px 12px -10px rgba(76,30,106,.45);
+  }
+  .cert-pur > svg{color:var(--cert-pur-ico)}
+
   .dia{
     display:flex;align-items:center;justify-content:center;gap:9px;
-    margin:13px 0 0;
+    margin:10px 0 0;
     color:var(--ink-2);
   }
   .dia::before,.dia::after{
@@ -246,7 +312,7 @@
   }
 
   .role{
-    margin:12px 0 0;
+    margin:9px 0 0;
     text-align:center;
     font-size:10px;font-weight:600;
     letter-spacing:.12em;
@@ -272,7 +338,7 @@
     color:var(--ink-2);
   }
 
-  .phones{margin:12px 0 0;display:grid;gap:5px;justify-items:center}
+  .phones{margin:10px 0 0;display:grid;gap:5px;justify-items:center}
   .ph{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
   .ph .k{
     font-size:10px;font-weight:700;letter-spacing:.02em;
@@ -302,8 +368,8 @@
   .subline a:active{color:var(--ink-2)}
 
   .addr{
-    margin:11px 0 0;
-    padding-top:11px;
+    margin:9px 0 0;
+    padding-top:9px;
     border-top:1px solid var(--line-2);
     text-align:center;
     font-size:10px;
@@ -319,7 +385,7 @@
     appearance:none;border:0;
     display:flex;align-items:center;justify-content:center;gap:7px;
     width:100%;min-height:45px;
-    margin:13px 0 0;
+    margin:11px 0 0;
     padding:0 12px;
     border-radius:999px;
     background:linear-gradient(165deg, var(--sign-hi), var(--sign) 46%, var(--sign-2));
@@ -397,31 +463,32 @@
   }
 
   /* ================= BACK ================= */
-  .backhead{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+  .backhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  #back .card{padding:21px 18px 20px}
   .eyebrow{
     margin:0;
-    font-size:9px;font-weight:700;
-    letter-spacing:.2em;
+    font-size:12px;font-weight:700;
+    letter-spacing:.16em;
     color:var(--ink-2);
   }
   .backhead h2{
     margin:3px 0 0;
     font-family:"Hahmlet",serif;
-    font-size:18px;font-weight:600;line-height:1.22;
+    font-size:22px;font-weight:600;line-height:1.2;
     letter-spacing:-0.025em;
     color:var(--ink);
   }
   .stamp{
     flex:0 0 auto;text-align:right;
-    font-size:8px;letter-spacing:.04em;color:var(--ink-2);
-    font-weight:700;line-height:1.5;
+    font-size:11px;letter-spacing:.02em;color:var(--ink-2);
+    font-weight:700;line-height:1.45;
     padding-top:2px;
   }
 
-  .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+  .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
   .badge{
-    font-size:8.5px;font-weight:600;letter-spacing:-0.02em;
-    padding:3px 7px;border-radius:999px;
+    font-size:12px;font-weight:600;letter-spacing:-0.02em;
+    padding:4px 9px;border-radius:999px;
     background:var(--wash);
     box-shadow:inset 0 0 0 1px var(--line);
     color:var(--ink-2);
@@ -431,16 +498,16 @@
 
   .guide{
     display:flex;align-items:flex-start;gap:6px;
-    margin:11px 0 0;
-    padding:7px 9px;
-    border-radius:10px;
+    margin:12px 0 0;
+    padding:10px 12px;
+    border-radius:12px;
     background:linear-gradient(100deg, rgba(116,55,149,.11), rgba(116,55,149,.02));
     box-shadow:inset 0 0 0 1px var(--chip-line);
-    font-size:9.5px;font-weight:600;line-height:1.5;letter-spacing:-0.03em;
+    font-size:13px;font-weight:600;line-height:1.55;letter-spacing:-0.03em;
     color:var(--ink-2);
     word-break:keep-all;
   }
-  .guide .em{flex:0 0 auto;font-size:10.5px;line-height:1.35}
+  .guide .em{flex:0 0 auto;font-size:15px;line-height:1.35}
   .guide .tx{min-width:0}
   .guide b{color:var(--accent);font-weight:800}
 
@@ -448,18 +515,19 @@
   .tabs{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:4px;margin-top:8px;
-    padding:4px;border-radius:12px;
+    gap:5px;margin-top:10px;
+    padding:5px;border-radius:14px;
     background:var(--wash);
     min-width:0;
   }
   .tab{
     min-width:0;
     appearance:none;border:0;margin:0;
-    padding:8px 1px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    min-height:44px;padding:0 2px;border-radius:10px;
     background:transparent;
     font-family:inherit;
-    font-size:9.5px;font-weight:600;letter-spacing:-0.055em;
+    font-size:12.5px;font-weight:700;letter-spacing:-0.055em;
     color:var(--ink-2);
     cursor:pointer;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis;
@@ -472,129 +540,130 @@
   }
 
   /* 탭별 단지 1개만 표시 · 기본은 석수 e편한세상 */
-  .cx{display:none;margin-top:15px;padding-top:0;border-top:0;min-width:0}
+  .cx{display:none;margin-top:18px;padding-top:0;border-top:0;min-width:0}
   .cx[data-cx="ep"]{display:block}
   .cx-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .cx-head h3{
     margin:0;
     font-family:"Hahmlet",serif;
-    font-size:15.5px;font-weight:600;letter-spacing:-0.02em;
+    font-size:21px;font-weight:600;letter-spacing:-0.02em;
     color:var(--ink);
     white-space:nowrap;
   }
-  .cx-head .loc{font-size:8.5px;color:var(--ink-2);font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+  .cx-head .loc{font-size:12px;color:var(--ink-2);font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
   .stats{
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:3px;margin:8px 0 0;padding:8px 3px;
-    border-radius:11px;
+    gap:3px;margin:10px 0 0;padding:10px 3px;
+    border-radius:12px;
     background:linear-gradient(180deg, rgba(116,55,149,.09), rgba(116,55,149,.02));
     box-shadow:inset 0 0 0 1px var(--line-2);
   }
   .stats div{min-width:0;text-align:center;padding:0 1px}
   .stats b{
-    display:block;font-size:12px;font-weight:700;
+    display:block;font-size:15px;font-weight:700;
     font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:var(--ink);
     white-space:nowrap;
   }
-  .stats span{display:block;font-size:8px;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stats span{display:block;font-size:11px;font-weight:500;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  .area{margin-top:9px;padding-top:8px;border-top:1px dashed var(--dash);min-width:0}
-  .area-top{display:flex;align-items:baseline;gap:5px;min-width:0}
-  .area-top b{font-size:11.5px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap;flex:0 0 auto}
-  .area-top .spec{font-size:8.5px;color:var(--ink-3);letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .area{margin-top:15px;padding-top:13px;border-top:1px dashed var(--dash);min-width:0}
+  .area-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+  .area-top b{font-size:16.5px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap;flex:0 0 auto}
+  .area-top .spec{flex:1 0 100%;order:3;font-size:12px;line-height:1.45;color:var(--ink-2);letter-spacing:-0.02em;white-space:normal;overflow:visible;text-overflow:clip;min-width:0;word-break:keep-all}
   .area-top .spec .ty{font-style:normal;font-weight:800;color:var(--accent);letter-spacing:-0.02em}
   .area-top .win{
     margin-left:auto;flex:0 0 auto;
-    font-size:7px;font-weight:800;letter-spacing:-0.01em;
+    font-size:10.5px;font-weight:800;letter-spacing:-0.01em;
     color:var(--accent);background:var(--chip);
-    border-radius:999px;padding:1px 5px;white-space:nowrap;
+    border-radius:999px;padding:2px 7px;line-height:1.35;white-space:nowrap;
     font-variant-numeric:tabular-nums;
   }
-  .tx2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:5px}
-  .tx2 > .col{min-width:0;padding-right:8px}
-  .tx2 > .col + .col{padding-left:9px;padding-right:0;border-left:1px solid var(--line)}
-  .colhead{display:flex;align-items:baseline;gap:4px}
-  .colhead .lab{font-size:7.5px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+  .tx2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:7px}
+  .tx2 > .col{min-width:0;padding-right:7px}
+  .tx2 > .col + .col{padding-left:8px;padding-right:0;border-left:1px solid var(--line)}
+  .colhead{display:flex;align-items:baseline;gap:5px;padding-bottom:1px}
+  .colhead .lab{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--accent)}
   .colhead .lab.j{color:var(--ink-2)}
-  .colhead .cnt{font-size:7px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
-  .txs{list-style:none;margin:2px 0 0;padding:0}
+  .colhead .cnt{font-size:11px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .txs{list-style:none;margin:4px 0 0;padding:0}
   .txs li{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;
-    padding:2.5px 0;min-width:0;
-    border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;
+    padding:6px 0;min-width:0;
+    border-top:1px solid var(--line);
   }
-  .txs li:first-child{border-top:0;padding-top:1px}
+  .txs li:first-child{border-top:0;padding-top:3px}
   .txs .p{
     font-family:"Hahmlet",serif;
-    font-size:12.5px;font-weight:600;line-height:1.25;
+    font-size:18px;font-weight:700;line-height:1.2;
     letter-spacing:-0.02em;color:var(--ink);
     font-variant-numeric:tabular-nums;white-space:nowrap;
+    order:1;
   }
   .txs .m{
-    margin-left:auto;
-    font-size:8px;color:var(--ink-2);letter-spacing:-0.02em;
+    flex:1 0 100%;order:3;
+    font-size:12px;font-weight:600;line-height:1.3;color:var(--ink-2);letter-spacing:-0.01em;
     font-variant-numeric:tabular-nums;white-space:nowrap;
   }
   .txs .g{
-    flex:0 0 auto;font-style:normal;
-    font-size:6.5px;font-weight:800;letter-spacing:.01em;
+    flex:0 0 auto;order:2;font-style:normal;
+    font-size:10px;font-weight:800;letter-spacing:.01em;
     color:var(--accent);background:var(--chip);
-    border-radius:3px;padding:0 3px;line-height:1.55;
+    border-radius:4px;padding:1px 5px;line-height:1.45;
   }
-  .none{margin:3px 0 0;font-size:7.5px;line-height:1.35;color:var(--ink-3);letter-spacing:-0.03em;word-break:keep-all}
-  .noneline{margin:4px 0 0;font-size:7.5px;line-height:1.35;color:var(--ink-3);letter-spacing:-0.03em;word-break:keep-all}
-  .prevtx{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;margin:2px 0 0;min-width:0}
-  .prevtx .lab{flex:0 0 auto;font-size:6.8px;font-weight:800;letter-spacing:.06em;color:var(--ink-2)}
+  .none{margin:4px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-2);letter-spacing:-0.02em;word-break:keep-all}
+  .noneline{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink-2);letter-spacing:-0.02em;word-break:keep-all}
+  .prevtx{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;margin:4px 0 0;min-width:0}
+  .prevtx .lab{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-2)}
   .prevtx b{
     font-family:"Hahmlet",serif;
-    font-size:10px;font-weight:600;color:var(--ink-2);
-    letter-spacing:-0.03em;white-space:nowrap;font-variant-numeric:tabular-nums;
+    font-size:12px;font-weight:600;color:var(--ink-2);
+    letter-spacing:-0.03em;white-space:normal;overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums;
   }
 
-  .consult{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+  .consult{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
   .consult a{
     display:flex;align-items:center;justify-content:center;gap:5px;
-    min-height:43px;border-radius:12px;
-    font-size:11.5px;font-weight:700;letter-spacing:-0.03em;
+    min-height:50px;border-radius:13px;
+    font-size:14px;font-weight:700;letter-spacing:-0.03em;
     text-decoration:none;
   }
   .consult .c1{background:linear-gradient(168deg,var(--plum-2),var(--plum));color:var(--plum-ink);box-shadow:0 12px 22px -18px rgba(29,20,41,.55)}
   .consult .c1 svg{color:var(--plum-ico)}
   .consult .c2{background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--chip-line)}
-  .consult svg{width:14px;height:14px}
+  .consult svg{width:17px;height:17px}
   .consult .c2 svg{color:var(--accent)}
   .consult .wide{
     grid-column:1/-1;
     gap:7px;
-    min-height:46px;
-    font-size:12.5px;font-weight:700;letter-spacing:-0.02em;
+    min-height:54px;
+    font-size:16px;font-weight:700;letter-spacing:-0.02em;
     background:linear-gradient(165deg, var(--sign-hi), var(--sign) 46%, var(--sign-2));
     color:var(--sign-ink);
     box-shadow:var(--sign-shadow);
   }
-  .consult .wide .emj{font-size:14px;line-height:1}
+  .consult .wide .emj{font-size:18px;line-height:1}
 
   .disclaimer{
-    margin:11px 0 0;
-    font-size:8px;line-height:1.65;letter-spacing:-0.02em;
-    color:var(--ink-3);
+    margin:14px 0 0;
+    font-size:11.5px;line-height:1.7;letter-spacing:-0.02em;
+    color:var(--ink-2);
     text-align:left;
   }
   .disclaimer b{color:var(--ink-2);font-weight:600}
 
   .flip{
     display:flex;align-items:center;justify-content:center;gap:6px;
-    width:100%;min-height:44px;margin-top:12px;
+    width:100%;min-height:50px;margin-top:14px;
     border:0;border-radius:12px;
     background:transparent;
     box-shadow:inset 0 0 0 1px var(--chip-line);
     font-family:inherit;
-    font-size:12px;font-weight:700;letter-spacing:-0.02em;
+    font-size:14.5px;font-weight:700;letter-spacing:-0.02em;
     color:var(--ink);
     cursor:pointer;
     transition:background .18s ease;
   }
-  .flip svg{width:13px;height:13px;color:var(--accent);transition:transform .5s ease}
+  .flip svg{width:15px;height:15px;color:var(--accent);transition:transform .5s ease}
   .flip:active{background:rgba(116,55,149,.09)}
   .flip:active svg{transform:rotate(-180deg)}
 
@@ -610,9 +679,9 @@
     .act{min-height:54px;font-size:13.5px}
     .act-main{min-height:56px;font-size:14.5px}
     .act-sm{min-height:68px;font-size:11px}
-    .txs .p{font-size:13.5px}
-    .txs .m{font-size:8.5px}
-    .cx-head h3{font-size:16.5px}
+    .txs .p{font-size:19.5px}
+    .txs .m{font-size:12.5px}
+    .cx-head h3{font-size:22px}
   }
   @media (prefers-reduced-motion:reduce){
     .face,.act,.pill,.flip svg{transition:none}
@@ -695,6 +764,176 @@
     @keyframes pop{from{transform:scale(.97);opacity:.5}to{transform:scale(1);opacity:1}}
   }
 
+
+  /* ================= 매매 시세 그래프 (1년 · 3년 · 전체) ================= */
+  :root{
+    --gg-accent: var(--accent, var(--gold, #743795));
+    --gg-ink: var(--ink);
+    --gg-ink-2: var(--ink-2);
+    --gg-ink-3: var(--ink-3);
+    --gg-line: var(--line);
+    --gg-line-2: var(--line-2);
+    --gg-card: var(--card);
+    --gg-white: var(--white);
+    --gg-wash: var(--wash, rgba(116,55,149,.07));
+    --gg-chip: var(--chip, var(--wash, rgba(116,55,149,.10)));
+    --gg-chip-line: var(--chip-line, var(--edge, rgba(191,165,218,.85)));
+    --gg-lav-2: var(--lav-2, var(--edge, #BFA5DA));
+    --gg-dark-1: var(--plum-2, var(--btn-dark-1, #33244A));
+    --gg-dark-2: var(--plum, var(--btn-dark-2, #1D1429));
+    --gg-dark-ink: var(--plum-ink, var(--btn-dark-ink, #F9F5FE));
+    --gg-up:#C22A54;
+    --gg-up-bg:rgba(194,42,84,.10);
+    --gg-up-line:rgba(194,42,84,.24);
+    --gg-down:#2E5BC7;
+    --gg-down-bg:rgba(46,91,199,.10);
+    --gg-down-line:rgba(46,91,199,.24);
+    --gg-dot:#A87ACB;
+    --gg-bar:#CBB3E5;
+    --gg-bubble:#1D1429;
+    --gg-bubble-ink:#FFFFFF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --gg-up:#FF8FAE;
+      --gg-up-bg:rgba(255,143,174,.14);
+      --gg-up-line:rgba(255,143,174,.30);
+      --gg-down:#9DB8FF;
+      --gg-down-bg:rgba(157,184,255,.14);
+      --gg-down-line:rgba(157,184,255,.30);
+      --gg-dot:#B794D8;
+      --gg-bar:#4E3A66;
+      --gg-bubble:#E9DBF7;
+      --gg-bubble-ink:#1D1429;
+    }
+  }
+  .area-top{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"head spark" "spec spec";
+    gap:4px 8px;
+    align-items:center;
+    min-width:0;
+  }
+  .area-top .at-head{
+    grid-area:head;display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;min-width:0;
+  }
+  .area-top .at-head b{flex:0 0 auto;line-height:1.25}
+  .area-top .chips{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
+  .chg{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:800;letter-spacing:-0.015em;line-height:1.35;
+    padding:2px 8px;border-radius:999px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .chg.rec{background:var(--gg-up);color:#FFFFFF;box-shadow:0 5px 12px -8px rgba(194,42,84,.8)}
+  .chg.soft-up{background:var(--gg-up-bg);color:var(--gg-up);box-shadow:inset 0 0 0 1px var(--gg-up-line)}
+  .chg.soft-down{background:var(--gg-down-bg);color:var(--gg-down);box-shadow:inset 0 0 0 1px var(--gg-down-line)}
+  @media (prefers-color-scheme: dark){
+    .chg.rec{color:#2B0D18}
+  }
+  .delta{font-size:11px;font-weight:800;letter-spacing:-0.015em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .delta.up{color:var(--gg-up)}
+  .delta.down{color:var(--gg-down)}
+  .area-top .spark{
+    grid-area:spark;display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:0;
+  }
+  .spark svg{display:block;width:86px;height:36px;overflow:visible}
+  .spark .cap{font-size:10px;font-weight:700;color:var(--gg-ink-2);letter-spacing:-0.02em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .area-top .specrow{grid-area:spec;display:flex;align-items:center;gap:8px;min-width:0}
+  .area-top .specrow .spec{
+    flex:1 1 auto;order:0;min-width:0;
+    font-size:12px;line-height:1.45;color:var(--gg-ink-2);letter-spacing:-0.02em;
+    white-space:normal;word-break:keep-all;overflow:visible;text-overflow:clip;
+  }
+  .area-top .specrow .win{flex:0 0 auto;margin-left:auto}
+
+  .ch-toggle{
+    appearance:none;-webkit-appearance:none;border:0;margin:9px 0 0;padding:0 12px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:100%;min-height:42px;border-radius:12px;
+    background:var(--gg-chip);
+    box-shadow:inset 0 0 0 1px var(--gg-chip-line);
+    font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.025em;
+    color:var(--gg-accent);cursor:pointer;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+  }
+  .ch-toggle .ic{font-size:14px;line-height:1;flex:0 0 auto}
+  .ch-toggle .tx{min-width:0;white-space:nowrap}
+  .ch-toggle .chev{width:13px;height:13px;flex:0 0 auto;color:currentColor;transition:transform .22s ease}
+  .ch-toggle[aria-expanded="true"]{
+    background:linear-gradient(168deg,var(--gg-dark-1),var(--gg-dark-2));
+    color:var(--gg-dark-ink);
+    box-shadow:0 10px 18px -14px rgba(29,20,41,.6);
+  }
+  .ch-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .ch-panel{margin-top:9px}
+  .ch-panel[hidden]{display:none}
+  .ch-card{
+    background:var(--gg-white);
+    border-radius:16px;
+    box-shadow:inset 0 0 0 1px var(--gg-line), 0 12px 24px -22px rgba(52,26,80,.45);
+    padding:12px 12px 10px;
+    min-width:0;
+  }
+  .ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+  .ch-sum{min-width:0}
+  .ch-k{margin:0;font-size:10.5px;font-weight:700;letter-spacing:-0.02em;color:var(--gg-ink-2);line-height:1.3;white-space:nowrap}
+  .ch-v{margin:2px 0 0;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;line-height:1.15}
+  .ch-v b{font-family:"Hahmlet",serif;font-size:20px;font-weight:800;letter-spacing:-0.035em;color:var(--gg-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ch-v .up,.ch-v .down{font-size:11.5px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ch-v .up{color:var(--gg-up)}
+  .ch-v .down{color:var(--gg-down)}
+  .ch-n{margin:2px 0 0;font-size:10.5px;font-weight:600;letter-spacing:-0.02em;color:var(--gg-ink-2);white-space:nowrap}
+  .ch-n b{font-weight:800;color:var(--gg-ink)}
+  .seg{display:inline-flex;flex:0 0 auto;gap:2px;padding:3px;border-radius:11px;background:var(--gg-wash);box-shadow:inset 0 0 0 1px var(--gg-line-2)}
+  .seg button{
+    appearance:none;-webkit-appearance:none;border:0;margin:0;background:transparent;
+    min-width:36px;min-height:30px;padding:0 8px;border-radius:8px;
+    font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-0.03em;
+    color:var(--gg-ink-2);cursor:pointer;white-space:nowrap;
+    transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+  }
+  .seg button[aria-selected="true"]{
+    background:var(--gg-white);color:var(--gg-ink);
+    box-shadow:0 2px 6px rgba(52,26,80,.18), inset 0 0 0 1px var(--gg-line-2);
+  }
+  .ch-svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+  .ch-svg text{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;letter-spacing:-0.01em}
+  .ch-ax{font-size:9.5px;font-weight:600;fill:var(--gg-ink-3)}
+  .ch-xl{font-size:10px;font-weight:700;fill:var(--gg-ink-2);font-variant-numeric:tabular-nums}
+  .ch-vl{font-size:10px;font-weight:700;fill:var(--gg-ink-2)}
+  .ch-vc{font-size:9.5px;font-weight:800;fill:var(--gg-accent);font-variant-numeric:tabular-nums}
+  .ch-bt{font-size:10px;font-weight:800;fill:var(--gg-bubble-ink);font-variant-numeric:tabular-nums}
+  .ch-legend{display:flex;align-items:center;gap:12px;margin-top:5px;padding:0 1px}
+  .ch-legend .lg{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--gg-ink-2);letter-spacing:-0.02em;white-space:nowrap}
+  .ch-legend .ln{display:inline-block;width:15px;height:3px;border-radius:2px;background:var(--gg-accent)}
+  .ch-legend .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gg-dot)}
+  .ch-legend .src{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--gg-ink-3);letter-spacing:-0.01em;white-space:nowrap}
+
+  .deals{margin-top:12px}
+  .deals-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:5px;border-bottom:1px solid var(--gg-line)}
+  .dh-lab{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--gg-accent);white-space:nowrap}
+  .dh-cnt{font-size:10.5px;font-weight:700;letter-spacing:-0.01em;color:var(--gg-ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .deal-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:0}
+  .deal-grid li{
+    display:flex;align-items:baseline;justify-content:space-between;gap:4px;min-width:0;
+    padding:6px 0;border-bottom:1px solid var(--gg-line-2);
+  }
+  .deal-grid li:nth-child(odd){padding-right:8px}
+  .deal-grid li:nth-child(even){padding-left:8px;border-left:1px solid var(--gg-line-2)}
+  .deal-grid .dl{display:inline-flex;align-items:baseline;gap:3px;min-width:0}
+  .deal-grid .dd{font-size:10px;font-weight:600;color:var(--gg-ink-2);letter-spacing:-0.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .deal-grid .da{font-family:"Hahmlet",serif;font-size:12.5px;font-weight:700;color:var(--gg-ink);letter-spacing:-0.025em;white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .deal-grid .dt{font-style:normal;font-size:8.5px;font-weight:800;line-height:1.4;letter-spacing:0;color:var(--gg-up);background:var(--gg-up-bg);border-radius:4px;padding:0 3px;white-space:nowrap}
+  .deal-note{margin:6px 0 0;font-size:9.5px;font-weight:600;letter-spacing:-0.02em;color:var(--gg-ink-3);line-height:1.45}
+  .deal-note b{font-weight:800;color:var(--gg-ink-2)}
+  html.no-history .area-top .chips,
+  html.no-history .area-top .spark,
+  html.no-history .ch-toggle{display:none}
+  @media (min-width:820px){
+    .ch-v b{font-size:21px}
+  }
 </style>
 </head>
 <body>
@@ -721,6 +960,17 @@
 
         <h1 class="firm">NEW 부자공인중개사사무소</h1>
         <p class="firm-en">NEW BUJA REAL ESTATE</p>
+
+        <div class="certs" aria-label="경기도 인증">
+          <span class="cert cert-gold">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="m7.3 12.4 3.2 3.2 6.3-6.9" fill="none" stroke="var(--cert-gold-ico-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="cert-tx"><em class="cert-ai">AI 분석</em> <span>경기 안심 부동산</span></span>
+          </span>
+          <span class="cert cert-pur">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 4.4 5.4v6.2c0 4.7 3.1 7.9 7.6 10 4.5-2.1 7.6-5.3 7.6-10V5.4L12 2.4Z" fill="currentColor"/><path d="m8.5 11.9 2.5 2.5 4.5-4.8" fill="none" stroke="var(--cert-pur-ico-ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>경기 안전전세 지킴이</span>
+          </span>
+        </div>
 
         <div class="dia" aria-hidden="true"><i></i></div>
 
@@ -846,7 +1096,7 @@
             <div><b>20동</b><span>최고 27층</span></div>
             <div><b>관악역</b><span>1호선 인근</span></div>
           </div>
-<div class="area"><div class="area-top"><b>24평형</b><span class="spec">전용 59.9~60㎡ <em class="ty">(59C·60A·B 타입)</em> · 521세대</span><span class="win">11월 전체</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">3</span></div><ul class="txs"><li><b class="p">5억 9,800</b><span class="m">11.19 · 13층</span></li><li><b class="p">7억 1,200</b><span class="m">11.16 · 18층</span></li><li><b class="p">6억 9,400</b><span class="m">11.12 · 10층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">4</span></div><ul class="txs"><li><b class="p">3억 6,800</b><span class="m">11.30 · 15층</span><i class="g">갱신</i></li><li><b class="p">3억 6,750</b><span class="m">11.27 · 13층</span><i class="g">갱신</i></li><li><b class="p">3억 4,000</b><span class="m">11.15 · 16층</span><i class="g">갱신</i></li><li><b class="p">3억 8,000</b><span class="m">11.13 · 13층</span></li></ul></div></div></div><div class="area"><div class="area-top"><b>32평형</b><span class="spec">전용 84.9㎡ <em class="ty">(84A·B 타입)</em> · 918세대</span><span class="win">11.17~12.17</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.10.26 · 8억 · 5층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">3</span></div><ul class="txs"><li><b class="p">4억 5,000</b><span class="m">12.11 · 22층</span></li><li><b class="p">5억 2,000</b><span class="m">11.25 · 6층</span></li><li><b class="p">4억 6,750</b><span class="m">11.19 · 2층</span></li></ul></div></div></div><div class="area"><div class="area-top"><b>42평형</b><span class="spec">전용 114.8㎡ <em class="ty">(114A·B 타입)</em> · 469세대</span><span class="win">11.17~12.17</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.11.09 · 8억 · 23층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">4억 7,030</b><span class="m">12.14 · 1층</span><i class="g">갱신</i></li></ul></div></div></div>
+<div class="area" data-cx="ep" data-label="24평형" data-lo="59" data-hi="61"><div class="area-top"><div class="at-head"><b>24평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 59.9~60㎡ <em class="ty">(59C·60A·B 타입)</em> · 521세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">3</span></div><ul class="txs"><li><b class="p">5억 9,800</b><span class="m">11.19 · 13층</span></li><li><b class="p">7억 1,200</b><span class="m">11.16 · 18층</span></li><li><b class="p">6억 9,400</b><span class="m">11.12 · 10층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">7</span></div><ul class="txs"><li><b class="p">3억 4,030</b><span class="m">12.18 · 12층</span><i class="g">갱신요구권</i></li><li><b class="p">3억 3,500</b><span class="m">12.18 · 10층</span><i class="g">갱신</i></li><li><b class="p">3억 6,800</b><span class="m">11.30 · 15층</span><i class="g">갱신</i></li><li><b class="p">3억 7,000</b><span class="m">11.28 · 23층</span><i class="g">갱신</i></li><li><b class="p">3억 6,750</b><span class="m">11.27 · 13층</span><i class="g">갱신</i></li><li><b class="p">3억 4,000</b><span class="m">11.15 · 16층</span><i class="g">갱신</i></li><li><b class="p">3억 8,000</b><span class="m">11.13 · 13층</span></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartep24"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartep24" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="24평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="ep" data-label="32평형" data-lo="84" data-hi="86"><div class="area-top"><div class="at-head"><b>32평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 84.9㎡ <em class="ty">(84A·B 타입)</em> · 918세대</span><span class="win">11.19~12.19</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">7억 7,700</b><span class="m">12.16 · 6층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">3</span></div><ul class="txs"><li><b class="p">4억 5,000</b><span class="m">12.11 · 22층</span></li><li><b class="p">5억 2,000</b><span class="m">11.25 · 6층</span></li><li><b class="p">4억 6,750</b><span class="m">11.19 · 2층</span></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartep32"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartep32" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="32평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="ep" data-label="42평형" data-lo="113" data-hi="116"><div class="area-top"><div class="at-head"><b>42평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 114.8㎡ <em class="ty">(114A·B 타입)</em> · 469세대</span><span class="win">11.19~12.19</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.11.09 · 8억 · 23층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">4억 7,030</b><span class="m">12.14 · 1층</span><i class="g">갱신</i></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartep42"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartep42" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="42평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <!-- 석수 경남아너스빌 -->
@@ -861,7 +1111,7 @@
             <div><b>6동</b><span>최고 20층</span></div>
             <div><b>관악역</b><span>도보 5~10분</span></div>
           </div>
-<div class="area"><div class="area-top"><b>25평형</b><span class="spec">전용 55.8㎡ · 180세대</span><span class="win">11월 전체</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.10.14 · 7억 · 19층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">3억 2,410</b><span class="m">11.21 · 18층</span><i class="g">갱신</i></li></ul></div></div></div><div class="area"><div class="area-top"><b>33평형</b><span class="spec">전용 79.5㎡ · 424세대</span><span class="win">11.19~12.19</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">5억 9,900</b><span class="m">12.02 · 1층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">2억 3,100</b><span class="m">11.25 · 4층</span><i class="g">갱신</i></li></ul></div></div></div><div class="area"><div class="area-top"><b>47평형</b><span class="spec">전용 121.5㎡ · 40세대</span><span class="win">최근 1개월 없음</span></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.09 · 8억 6,200 · 10층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.31 · 4억 2,000 · 13층</b></p></div></div></div>
+<div class="area" data-cx="gn" data-label="25평형" data-lo="55" data-hi="57.5"><div class="area-top"><div class="at-head"><b>25평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 55.8㎡ · 180세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.10.14 · 7억 · 19층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">3억 2,410</b><span class="m">11.21 · 18층</span><i class="g">갱신</i></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartgn25"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartgn25" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="25평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="gn" data-label="33평형" data-lo="78" data-hi="81"><div class="area-top"><div class="at-head"><b>33평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 79.5㎡ · 424세대</span><span class="win">11.19~12.19</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">5억 9,900</b><span class="m">12.02 · 1층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.09.04 · 3억 9,000 · 5층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartgn33"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartgn33" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="33평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="gn" data-label="47평형" data-lo="120" data-hi="123" data-stale="1"><div class="area-top"><div class="at-head"><b>47평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 121.5㎡ · 40세대</span><span class="win">최근 1개월 없음</span></div></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.09 · 8억 6,200 · 10층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.04.10 · 4억 9,000 · 17층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartgn47"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartgn47" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="47평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <!-- 안양 아르테자이 -->
@@ -876,7 +1126,7 @@
             <div><b>12동</b><span>최고 28층</span></div>
             <div><b>관악역</b><span>1호선 999m</span></div>
           </div>
-<div class="area"><div class="area-top"><b>25평형</b><span class="spec">전용 59.9~60㎡ <em class="ty">(59A·B·C·D 타입)</em> · 627세대</span><span class="win">11.19~12.19</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.11.11 · 8억 3,000 · 12층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">3</span></div><ul class="txs"><li><b class="p">3억</b><span class="m">12.10 · 16층</span></li><li><b class="p">4억 5,000</b><span class="m">11.28 · 17층</span></li><li><b class="p">4억 5,000</b><span class="m">11.19 · 5층</span><i class="g">갱신</i></li></ul></div></div></div><div class="area"><div class="area-top"><b>26평형</b><span class="spec">전용 63.7㎡ · 166세대</span><span class="win">11.19~12.19</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">4억</b><span class="m">12.12 · 10층</span></li></ul></div></div></div><div class="area"><div class="area-top"><b>35평형</b><span class="spec">전용 84.9~85㎡ <em class="ty">(84A·B 타입)</em> · 179세대</span><span class="win">11.19~12.19</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.11.14 · 9억 6,000 · 13층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">2</span></div><ul class="txs"><li><b class="p">6억 5,000</b><span class="m">12.16 · 3층</span><i class="g">갱신</i></li><li><b class="p">5억 6,000</b><span class="m">11.21 · 5층</span><i class="g">갱신</i></li></ul></div></div></div>
+<div class="area" data-cx="art" data-label="25평형" data-lo="59" data-hi="61"><div class="area-top"><div class="at-head"><b>25평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 59.9~60㎡ <em class="ty">(59A·B·C·D 타입)</em> · 627세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">8억 3,000</b><span class="m">11.11 · 12층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">2</span></div><ul class="txs"><li><b class="p">4억 5,000</b><span class="m">11.28 · 17층</span></li><li><b class="p">4억 5,000</b><span class="m">11.19 · 5층</span><i class="g">갱신</i></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartart25"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartart25" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="25평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="art" data-label="26평형" data-lo="62" data-hi="64.9"><div class="area-top"><div class="at-head"><b>26평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 63.7㎡ · 166세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.09.12 · 8억 5,000 · 21층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">5억 4,000</b><span class="m">11.05 · 18층</span></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartart26"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartart26" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="26평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="art" data-label="35평형" data-lo="84" data-hi="86"><div class="area-top"><div class="at-head"><b>35평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 84.9~85㎡ <em class="ty">(84A·B 타입)</em> · 179세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">2</span></div><ul class="txs"><li><b class="p">9억 6,000</b><span class="m">11.14 · 13층</span></li><li><b class="p">10억 7,000</b><span class="m">11.10 · 13층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">2</span></div><ul class="txs"><li><b class="p">6억 5,000</b><span class="m">12.16 · 3층</span><i class="g">갱신</i></li><li><b class="p">5억 6,000</b><span class="m">11.21 · 5층</span><i class="g">갱신요구권</i></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartart35"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartart35" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="35평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <!-- 안양석수대주파크빌 -->
@@ -891,7 +1141,7 @@
             <div><b>2동</b><span>최고 20층</span></div>
             <div><b>관악역</b><span>약 180m</span></div>
           </div>
-<div class="area"><div class="area-top"><b>24평형</b><span class="spec">전용 59.6~59.9㎡ <em class="ty">(59A·B 타입)</em> · 108세대</span><span class="win">최근 1개월 없음</span></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.08.29 · 5억 9,500 · 14층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.07.20 · 3억 3,600 · 15층</b></p></div></div></div><div class="area"><div class="area-top"><b>33평형</b><span class="spec">전용 84.8㎡ <em class="ty">(84A·B 타입)</em> · 148세대</span><span class="win">최근 1개월 없음</span></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.09.19 · 6억 3,000 · 13층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.08.05 · 3억 5,000 · 2층</b></p></div></div></div>
+<div class="area" data-cx="dj" data-label="24평형" data-lo="59" data-hi="61" data-stale="1"><div class="area-top"><div class="at-head"><b>24평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 59.6~59.9㎡ <em class="ty">(59A·B 타입)</em> · 108세대</span><span class="win">최근 1개월 없음</span></div></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.08.29 · 5억 9,500 · 14층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.07.20 · 3억 3,600 · 15층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartdj24"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartdj24" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="24평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="dj" data-label="33평형" data-lo="84" data-hi="86" data-stale="1"><div class="area-top"><div class="at-head"><b>33평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 84.8㎡ <em class="ty">(84A·B 타입)</em> · 148세대</span><span class="win">최근 1개월 없음</span></div></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.09.19 · 6억 3,000 · 13층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.08.05 · 3억 5,000 · 2층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartdj33"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartdj33" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="33평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <!-- 석수 주공그린빌(안양구룡주공그린빌) -->
@@ -906,7 +1156,7 @@
             <div><b>7동</b><span>최고 15층</span></div>
             <div><b>관악역</b><span>약 220m</span></div>
           </div>
-<div class="area"><div class="area-top"><b>23평형</b><span class="spec">전용 52.9㎡ · 195세대</span><span class="win">11.19~12.19</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">2</span></div><ul class="txs"><li><b class="p">5억 5,300</b><span class="m">12.05 · 6층</span></li><li><b class="p">5억 8,500</b><span class="m">12.03 · 12층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">4억</b><span class="m">12.15 · 4층</span></li></ul></div></div></div><div class="area"><div class="area-top"><b>32평형</b><span class="spec">전용 84.8㎡ <em class="ty">(84·80 타입)</em> · 200세대</span><span class="win">11.19~12.19</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">7억 8,800</b><span class="m">12.12 · 5층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.11.10 · 2억 · 15층</b></p></div></div></div>
+<div class="area" data-cx="jk" data-label="23평형" data-lo="52" data-hi="54.5"><div class="area-top"><div class="at-head"><b>23평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 52.9㎡ · 195세대</span><span class="win">11.19~12.19</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">2</span></div><ul class="txs"><li><b class="p">5억 5,300</b><span class="m">12.05 · 6층</span></li><li><b class="p">5억 8,500</b><span class="m">12.03 · 12층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">4억</b><span class="m">12.15 · 4층</span></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartjk23"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartjk23" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="23평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="jk" data-label="32평형" data-lo="84" data-hi="86"><div class="area-top"><div class="at-head"><b>32평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 84.8㎡ <em class="ty">(84·80 타입)</em> · 200세대</span><span class="win">11.19~12.19</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">7억 8,800</b><span class="m">12.12 · 5층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.11.03 · 5억 1,000 · 13층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartjk32"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartjk32" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="32평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <!-- 관악산현대홈타운 -->
@@ -921,7 +1171,7 @@
             <div><b>9동</b><span>최고 10층</span></div>
             <div><b>관악역</b><span>약 350m</span></div>
           </div>
-<div class="area"><div class="area-top"><b>26평형</b><span class="spec">전용 59.4㎡ · 76세대</span><span class="win">최근 1개월 없음</span></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.03 · 3억 4,000 · 1층</b></p></div></div></div><div class="area"><div class="area-top"><b>35평형</b><span class="spec">전용 84.4㎡ · 300세대</span><span class="win">11.19~12.19</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">2</span></div><ul class="txs"><li><b class="p">7억</b><span class="m">12.01 · 1층</span></li><li><b class="p">7억 8,500</b><span class="m">11.24 · 4층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.10.10 · 4억 · 8층</b></p></div></div></div>
+<div class="area" data-cx="hd" data-label="26평형" data-lo="58.5" data-hi="61" data-stale="1"><div class="area-top"><div class="at-head"><b>26평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 59.4㎡ · 76세대</span><span class="win">최근 1개월 없음</span></div></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.08.25 · 6억 3,700 · 3층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.03 · 3억 4,000 · 1층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="charthd26"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="charthd26" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="26평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="hd" data-label="35평형" data-lo="84" data-hi="86"><div class="area-top"><div class="at-head"><b>35평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 84.4㎡ · 300세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">3</span></div><ul class="txs"><li><b class="p">7억</b><span class="m">12.01 · 1층</span></li><li><b class="p">7억 8,500</b><span class="m">11.24 · 4층</span></li><li><b class="p">8억 1,000</b><span class="m">11.18 · 9층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.10.10 · 4억 · 8층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="charthd35"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="charthd35" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="35평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <!-- 관악역이안 -->
@@ -936,7 +1186,7 @@
             <div><b>6동</b><span>최고 15층</span></div>
             <div><b>관악역</b><span>약 380m</span></div>
           </div>
-<div class="area"><div class="area-top"><b>33평형</b><span class="spec">전용 84.9~85㎡ <em class="ty">(84A·B·C·D 타입)</em> · 131세대</span><span class="win">최근 1개월 없음</span></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.18 · 5억 9,800 · 6층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.09.18 · 4억 2,000 · 15층</b></p></div></div></div><div class="area"><div class="area-top"><b>45평형</b><span class="spec">전용 121~122㎡ <em class="ty">(121·121A·122B 타입)</em> · 95세대</span><span class="win">11월 전체</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">6억 1,000</b><span class="m">11.10 · 3층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.04.08 · 4억 7,250 · 10층</b></p></div></div></div>
+<div class="area" data-cx="ia" data-label="33평형" data-lo="84" data-hi="86" data-stale="1"><div class="area-top"><div class="at-head"><b>33평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 84.9~85㎡ <em class="ty">(84A·B·C·D 타입)</em> · 131세대</span><span class="win">최근 1개월 없음</span></div></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.18 · 5억 9,800 · 6층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.09.18 · 4억 2,000 · 15층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartia33"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartia33" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="33평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="ia" data-label="45평형" data-lo="120" data-hi="123"><div class="area-top"><div class="at-head"><b>45평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 121~122㎡ <em class="ty">(121·121A·122B 타입)</em> · 95세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">6억 1,000</b><span class="m">11.10 · 3층</span></li></ul></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.04.08 · 4억 7,250 · 10층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartia45"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartia45" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="45평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <!-- 두산위브더아티움 -->
@@ -951,7 +1201,7 @@
             <div><b>6동</b><span>최고 25층</span></div>
             <div><b>관악역</b><span>1호선 1.0km</span></div>
           </div>
-<div class="area"><div class="area-top"><b>24평형</b><span class="spec">전용 59.9㎡ <em class="ty">(59A·B 타입)</em> · 228세대</span><span class="win">11월 전체</span></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.10.11 · 8억 · 10층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">4억 8,000</b><span class="m">11.26 · 12층</span><i class="g">갱신</i></li></ul></div></div></div><div class="area"><div class="area-top"><b>30평형</b><span class="spec">전용 74.9㎡ · 155세대</span><span class="win">최근 1개월 없음</span></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.25 · 8억 9,500 · 18층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.11.07 · 3억 5,000 · 10층</b></p></div></div></div><div class="area"><div class="area-top"><b>34평형</b><span class="spec">전용 84.9㎡ · 72세대</span><span class="win">최근 1개월 없음</span></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="none">최근 1개월 거래 없음</p></div></div></div>
+<div class="area" data-cx="ds" data-label="24평형" data-lo="59" data-hi="61"><div class="area-top"><div class="at-head"><b>24평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 59.9㎡ <em class="ty">(59A·B 타입)</em> · 228세대</span><span class="win">11월 전체</span></div></div><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="none">최근 1개월 거래 없음</p><p class="prevtx"><span class="lab">직전</span><b>26.10.11 · 8억 · 10층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span><span class="cnt">1</span></div><ul class="txs"><li><b class="p">4억 8,000</b><span class="m">11.26 · 12층</span><i class="g">갱신</i></li></ul></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartds24"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartds24" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="24평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="ds" data-label="30평형" data-lo="73" data-hi="76" data-stale="1"><div class="area-top"><div class="at-head"><b>30평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 74.9㎡ · 155세대</span><span class="win">최근 1개월 없음</span></div></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.25 · 8억 9,500 · 18층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.10.29 · 5억 3,000 · 5층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartds30"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartds30" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="30평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div><div class="area" data-cx="ds" data-label="34평형" data-lo="84" data-hi="86" data-stale="1"><div class="area-top"><div class="at-head"><b>34평형</b><span class="chips" data-chips></span></div><div class="spark" data-spark aria-hidden="true"></div><div class="specrow"><span class="spec">전용 84.9㎡ · 72세대</span><span class="win">최근 1개월 없음</span></div></div><p class="noneline">최근 1개월 매매·전세 실거래 없음</p><div class="tx2"><div class="col"><div class="colhead"><span class="lab">매매</span></div><p class="prevtx"><span class="lab">직전</span><b>26.08.22 · 9억 3,500 · 13층</b></p></div><div class="col"><div class="colhead"><span class="lab j">전세</span></div><p class="prevtx"><span class="lab">직전</span><b>26.07.05 · 5억 7,000 · 6층</b></p></div></div><button class="ch-toggle" type="button" aria-expanded="false" aria-controls="chartds34"><span class="ic" aria-hidden="true">📊</span><span class="tx">매매 시세 그래프 보기</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ch-panel" id="chartds34" hidden><div class="ch-card"><div class="ch-head"><div class="ch-sum"><p class="ch-k" data-k>최근 평균</p><p class="ch-v"><b data-v>–</b><span data-d>–</span></p><p class="ch-n" data-n></p></div><div class="seg" role="tablist" aria-label="기간 선택"><button type="button" role="tab" data-period="1y" aria-selected="false">1년</button><button type="button" role="tab" data-period="3y" aria-selected="true">3년</button><button type="button" role="tab" data-period="all" aria-selected="false">전체</button></div></div><svg class="ch-svg" viewBox="0 0 306 268" role="img" aria-label="34평형 매매 실거래 월 평균 추이"></svg><div class="ch-legend"><span class="lg"><i class="ln"></i>월 평균</span><span class="lg"><i class="dot"></i>개별 거래</span><span class="src">국토부 매매 실거래</span></div></div><div class="deals"><div class="deals-head"><span class="dh-lab">매매 실거래 내역</span><span class="dh-cnt" data-cnt></span></div><ul class="deal-grid"></ul><p class="deal-note">최신 12건 표시 · 해제·직거래 제외</p></div></div></div>
         </article>
 
         <div class="consult">
@@ -970,7 +1220,7 @@
         </div>
 
         <p class="disclaimer">
-          <b>자료:</b> 국토교통부 실거래가 신고 내역을 공개 서비스 2곳 이상에서 교차 확인 · 2026.12.19 조회. 기간은 최근 1개월(11.19~12.19), 12월 거래가 없는 평형은 11월 전체(11.1~12.19)로 표시했어요. 해제된 거래는 제외했고 갱신 계약은 ‘갱신’으로 표시했습니다. 신고 지연으로 최근 거래는 늦게 반영될 수 있고, 층·향·수리 상태에 따라 실제 시세와 차이가 있습니다.
+          <b>자료:</b> 국토교통부 실거래가 신고 내역을 공개 서비스 2곳 이상에서 교차 확인 · 2026.12.19 조회. 기간은 최근 1개월(11.19~12.19)이고, 이번 달 거래가 없거나 그보다 앞선 거래가 함께 보이는 평형은 11월 전체(11.1~12.19)로 표시했어요. 해제된 거래는 제외했고 갱신 계약은 ‘갱신’으로 표시했습니다. 시세 그래프는 2006년 이후의 매매 실거래만 담았고(해제·직거래 제외, 분양권·입주권 전매 미포함) 국토교통부 공개 데이터로 정리했어요. 신고 지연으로 최근 거래는 늦게 반영될 수 있고, 층·향·수리 상태에 따라 실제 시세와 차이가 있습니다.
         </p>
 
         <button class="flip" type="button" id="toFront" aria-controls="front" aria-expanded="true">
@@ -1236,5 +1486,391 @@
 })();
 </script>
 
+
+<script>
+
+(function(){
+  var H = window.__HISTORY__ || null;
+  var AREAS = Array.prototype.slice.call(document.querySelectorAll('.area[data-cx]'));
+
+  function two(n){ return (n<10?'0':'')+n; }
+  function fmtP(p){ var e=Math.floor(p/10000), m=p%10000; return e+'억'+(m? ' '+m.toLocaleString('en-US'):''); }
+  function fmtDelta(d){
+    d = Math.abs(Math.round(d));
+    if (d >= 10000) { var e=Math.floor(d/10000), m=d%10000; return e+'억'+(m? ' '+m.toLocaleString('en-US'):''); }
+    return d.toLocaleString('en-US')+'만';
+  }
+  function fmtTick(v){ var e=v/10000; return (Math.round(e*100)/100) + '억'; }
+  function miOf(dnum){ var y=Math.floor(dnum/10000), m=Math.floor(dnum/100)%100; return y*12+(m-1); }
+  function ymOf(mi){ var y=Math.floor(mi/12), m=mi%12+1; return {y:y,m:m,ym:y*10000+m*100}; }
+  function addDays(dnum, delta){
+    var y=Math.floor(dnum/10000), m=Math.floor(dnum/100)%100, d=dnum%100;
+    var t=new Date(Date.UTC(y, m-1, d+delta));
+    return t.getUTCFullYear()*10000 + (t.getUTCMonth()+1)*100 + t.getUTCDate();
+  }
+  function asOfNum(){
+    if (H && H.as_of) { var p=String(H.as_of).split('-'); return parseInt(p[0],10)*10000+parseInt(p[1],10)*100+parseInt(p[2],10); }
+    return 20261219;
+  }
+
+  function smooth(pts){
+    if (!pts.length) return '';
+    var d = 'M'+pts[0].x.toFixed(1)+','+pts[0].y.toFixed(1);
+    for (var i=0;i<pts.length-1;i++){
+      var p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
+      var c1x=p1.x+(p2.x-p0.x)/6, c1y=p1.y+(p2.y-p0.y)/6;
+      var c2x=p2.x-(p3.x-p1.x)/6, c2y=p2.y-(p3.y-p1.y)/6;
+      d += ' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+p2.x.toFixed(1)+','+p2.y.toFixed(1);
+    }
+    return d;
+  }
+
+  function sparkSvg(uid, vals, high, startMi){
+    var w=86, h=36, padT=5, padB=5, padL=4, padR=5;
+    var all = vals.map(function(p){ return p[1]; });
+    if (high > 0) all.push(high);
+    var hi=Math.max.apply(null, all), lo=Math.min.apply(null, all);
+    var rng=(hi-lo)||1; lo-=rng*0.14; hi+=rng*0.14;
+    var pts = vals.map(function(p){
+      var x = padL + (p[0]-startMi)*((w-padL-padR)/11);
+      var y = padT + (hi-p[1])/(hi-lo)*(h-padT-padB);
+      return {x:x, y:y};
+    });
+    var out = '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+
+      '<defs><linearGradient id="sg'+uid+'" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0" style="stop-color:var(--gg-accent);stop-opacity:.16"/>'+
+      '<stop offset="1" style="stop-color:var(--gg-accent);stop-opacity:0"/></linearGradient></defs>';
+    if (high > 0) {
+      var yh = padT + (hi-high)/(hi-lo)*(h-padT-padB);
+      out += '<line x1="'+padL+'" y1="'+yh.toFixed(1)+'" x2="'+(w-padR)+'" y2="'+yh.toFixed(1)+'" style="stroke:var(--gg-lav-2)" stroke-width="1" stroke-dasharray="2.4 3"/>';
+    }
+    if (pts.length > 1){
+      var ld = smooth(pts);
+      var ad = ld + ' L'+pts[pts.length-1].x.toFixed(1)+','+(h-padB).toFixed(1)+' L'+pts[0].x.toFixed(1)+','+(h-padB).toFixed(1)+' Z';
+      out += '<path d="'+ad+'" fill="url(#sg'+uid+')"/>';
+      out += '<path d="'+ld+'" fill="none" style="stroke:var(--gg-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    if (pts.length){
+      var e = pts[pts.length-1];
+      out += '<circle cx="'+e.x.toFixed(1)+'" cy="'+e.y.toFixed(1)+'" r="3" style="fill:var(--gg-card);stroke:var(--gg-accent)" stroke-width="2"/>';
+    }
+    out += '</svg>';
+    return out;
+  }
+
+  function statsFor(rows, asOf){
+    if (!rows.length) return null;
+    var asOfMi = miOf(asOf);
+    var lastMi = miOf(rows[rows.length-1][0]);
+    var wstart, wend;
+    if (lastMi === asOfMi) { wstart = addDays(asOf, -30); wend = asOf; }
+    else if (lastMi === asOfMi - 1) { var p = ymOf(asOfMi-1); wstart = p.y*10000+p.m*100+1; wend = asOf; }
+    else { var l = ymOf(lastMi); wstart = l.y*10000+l.m*100+1; wend = l.y*10000+l.m*100+31; }
+    var recentMax=0, priorPeak=0, cnt=0, recentCount=0;
+    for (var i=0;i<rows.length;i++){
+      var d=rows[i][0], pr=rows[i][1], mi=miOf(d);
+      if (d>=wstart && d<=wend) { recentCount++; if (pr>recentMax) recentMax=pr; }
+      else if (d<wstart) { if (pr>priorPeak) priorPeak=pr; }
+      if (mi>=asOfMi-11 && mi<=asOfMi) cnt++;
+    }
+    return {wstart:wstart, wend:wend, recentMax:recentMax, priorPeak:priorPeak, cnt:cnt, recentCount:recentCount,
+            firstMi:miOf(rows[0][0]), lastMi:lastMi};
+  }
+
+  function paintHead(area, ctx){
+    var st = ctx.stats;
+    var chips = area.querySelector('[data-chips]');
+    var spark = area.querySelector('[data-spark]');
+    if (!st) { if (chips) chips.innerHTML=''; if (spark) spark.innerHTML=''; return; }
+    var cx = area.getAttribute('data-cx');
+    var aid = area.querySelector('.ch-panel') ? area.querySelector('.ch-panel').id : ('chart'+cx);
+    if (chips){
+      var h = '';
+      /* 표시 기간(최근 1개월, 없으면 지난달 전체)에 실제 거래가 있을 때만 배지를 단다 —
+         '최근 1개월 거래 없음' 카드에 신고가/전고점 배지가 붙어 모순돼 보이지 않도록. */
+      var stale = area.getAttribute('data-stale') === '1';
+      if (st.priorPeak > 0 && st.recentCount > 0 && !stale){
+        var diff = st.recentMax - st.priorPeak;
+        if (diff > 0){
+          h = '<span class="chg rec">신고가</span><span class="delta up">전고점 대비 ▲ '+fmtDelta(diff)+'</span>';
+        } else if (diff < 0){
+          h = '<span class="chg soft-down">전고점 대비 ▼ '+fmtDelta(diff)+'</span>';
+        } else {
+          h = '<span class="chg soft-up">전고점 동일</span>';
+        }
+      }
+      chips.innerHTML = h;
+    }
+    if (spark){
+      var startMi = ctx.asOfMi - 11;
+      var byM = {};
+      ctx.rows.forEach(function(r){ var mi=miOf(r[0]); if (mi>=startMi && mi<=ctx.asOfMi){ if (!byM[mi] || r[1] > byM[mi]) byM[mi] = r[1]; } });
+      var vals = [];
+      for (var mi=startMi; mi<=ctx.asOfMi; mi++){ if (byM[mi] !== undefined) vals.push([mi, byM[mi]]); }
+      if (vals.length){
+        spark.innerHTML = sparkSvg(aid.replace(/[^a-zA-Z0-9]/g,''), vals, st.priorPeak, startMi) +
+          '<span class="cap">1년 '+st.cnt+'건</span>';
+      } else {
+        spark.innerHTML = '<span class="cap">1년 0건</span>';
+      }
+    }
+  }
+
+  function niceTicks(lo, hi){
+    if (lo === hi) { lo -= 1000; hi += 1000; }
+    var raw = (hi-lo)/4;
+    var pow = Math.pow(10, Math.floor(Math.log(raw)/Math.LN10));
+    var n = raw/pow;
+    var f = n<=1 ? 1 : n<=2 ? 2 : n<=2.5 ? 2.5 : n<=5 ? 5 : 10;
+    var step = f*pow;
+    var t0 = Math.floor(lo/step)*step, t1 = Math.ceil(hi/step)*step;
+    var ticks = [];
+    for (var v=t0; v<=t1+1e-6; v+=step) ticks.push(Math.round(v));
+    return {ticks:ticks, lo:t0, hi:t1};
+  }
+
+  function render(area){
+    var ctx = area.__ctx;
+    if (!ctx || !ctx.rows.length) return;
+    var rows = ctx.rows, asOfMi = ctx.asOfMi, st = ctx.stats;
+    var period = area.getAttribute('data-period') || '3y';
+    var startMi = period==='1y' ? asOfMi-11 : period==='3y' ? asOfMi-35 : Math.min(st.firstMi, asOfMi-35);
+    if (startMi > asOfMi-11) startMi = asOfMi-11;
+    var N = asOfMi - startMi + 1;
+    var months = [];
+    for (var i=0;i<N;i++) months.push(startMi+i);
+    var idx = {}; months.forEach(function(m,i){ idx[m]=i; });
+
+    var L=34, R=298, T=30, B=176, H=268;
+    var PW=R-L, PH=B-T;
+
+    var byM = {}, view = [];
+    rows.forEach(function(r){
+      var mi = miOf(r[0]);
+      if (mi >= startMi && mi <= asOfMi){ view.push(r); (byM[mi] = byM[mi] || []).push(r); }
+    });
+
+    var el = {
+      k: area.querySelector('[data-k]'), v: area.querySelector('[data-v]'),
+      d: area.querySelector('[data-d]'), n: area.querySelector('[data-n]'),
+      cnt: area.querySelector('[data-cnt]'), svg: area.querySelector('.ch-svg'),
+      ul: area.querySelector('.deal-grid')
+    };
+    if (!el.svg) return;
+
+    function X(mi){ return N>1 ? L + ((mi-startMi)/(N-1))*PW : (L+R)/2; }
+
+    if (!view.length){
+      el.svg.innerHTML = '<text class="ch-ax" x="153" y="110" text-anchor="middle">이 기간에 매매 실거래가 없습니다</text>';
+      if (el.k) el.k.textContent = '최근 평균';
+      if (el.v) el.v.textContent = '–';
+      if (el.d){ el.d.textContent=''; el.d.className=''; }
+      if (el.n) el.n.textContent = '';
+      if (el.cnt) el.cnt.textContent = '';
+      if (el.ul) el.ul.innerHTML = '';
+      return;
+    }
+
+    var vmin=Infinity, vmax=-Infinity;
+    view.forEach(function(r){ if (r[1]<vmin) vmin=r[1]; if (r[1]>vmax) vmax=r[1]; });
+    var rg = niceTicks(vmin, vmax), lo=rg.lo, hi=rg.hi;
+    function Y(p){ return T + (hi-p)/(hi-lo)*PH; }
+
+    /* 요약: 화면에 걸린 기간 중 가장 최근 거래 월 */
+    var latest = null;
+    for (var mi2=asOfMi; mi2>=startMi; mi2--){ if (byM[mi2]) { latest = mi2; break; } }
+    if (latest !== null && el.k){
+      var lds = byM[latest];
+      var avg = Math.round(lds.reduce(function(s,r){ return s+r[1]; },0)/lds.length/100)*100;
+      var lmax = Math.max.apply(null, lds.map(function(r){ return r[1]; }));
+      var lm = ymOf(latest);
+      el.k.textContent = lm.y + '년 ' + lm.m + '월 · 최근 평균';
+      el.v.textContent = fmtP(avg);
+      var prev = latest - 1;
+      if (byM[prev]){
+        var pavg = Math.round(byM[prev].reduce(function(s,r){ return s+r[1]; },0)/byM[prev].length/100)*100;
+        var diff = avg - pavg;
+        if (diff === 0){ el.d.textContent = '전월 동일'; el.d.className = ''; }
+        else { el.d.textContent = (diff>0 ? '▲ ' : '▼ ') + Math.abs(diff).toLocaleString('en-US'); el.d.className = diff>0 ? 'up' : 'down'; }
+      } else { el.d.textContent = ''; el.d.className = ''; }
+      el.n.innerHTML = '거래 <b>' + lds.length + '건</b> · 최고 <b>' + fmtP(lmax) + '</b>';
+    }
+
+    /* 실거래 내역 (최신 12건) */
+    var sorted = view.slice().sort(function(a,b){ return a[0] !== b[0] ? (a[0] < b[0] ? 1 : -1) : b[1]-a[1]; });
+    var shown = sorted.slice(0, 12);
+    if (el.cnt) el.cnt.textContent = (period==='1y' ? '최근 1년 ' : period==='3y' ? '최근 3년 ' : '전체 ') + view.length + '건';
+    if (el.ul){
+      el.ul.innerHTML = shown.map(function(r){
+        var y = Math.floor(r[0]/10000)%100, m = Math.floor(r[0]/100)%100, dd = r[0]%100;
+        var txt = two(y)+'.'+two(m)+'.'+two(dd)+' · '+(r[3] ? r[3]+'층' : '–');
+        return '<li><span class="dl"><span class="dd">'+txt+'</span></span><span class="da">'+fmtP(r[1])+'</span></li>';
+      }).join('');
+    }
+
+    /* ── SVG 차트 ── */
+    var parts = [];
+    var gid = 'gFill' + area.getAttribute('data-cx') + (area.getAttribute('data-label')||'').replace(/\W/g,'');
+    parts.push('<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0" style="stop-color:var(--gg-accent);stop-opacity:.20"/>'+
+      '<stop offset="1" style="stop-color:var(--gg-accent);stop-opacity:.015"/></linearGradient></defs>');
+
+    rg.ticks.forEach(function(t){
+      var y = Y(t);
+      parts.push('<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+R+'" y2="'+y.toFixed(1)+'" style="stroke:var(--gg-line-2)" stroke-width="1"/>');
+      parts.push('<text class="ch-ax" x="'+(L-6)+'" y="'+(y+3.3).toFixed(1)+'" text-anchor="end">'+fmtTick(t)+'</text>');
+    });
+
+    /* X축 라벨 */
+    var cand = [];
+    months.forEach(function(mi){
+      var y = ymOf(mi);
+      var txt = null;
+      if (period === '1y'){ if (y.m===1 || y.m===4 || y.m===7 || y.m===10) txt = y.m + '월'; }
+      else if (y.m === 1) txt = String(y.y);
+      else if (y.m === 7 && period === '3y') txt = '7월';
+      if (txt) cand.push({x:X(mi), txt:txt});
+    });
+    var lastRight = -999;
+    cand.forEach(function(c){
+      var w = c.txt.length * 5.8 + 2;
+      var x = c.x, anc = 'middle';
+      if (x < L + w/2){ anc = 'start'; x = L; }
+      else if (x > R - w/2){ anc = 'end'; x = R; }
+      var left = anc === 'middle' ? x - w/2 : (anc === 'start' ? x : x - w);
+      if (left < lastRight + 5) return;
+      lastRight = left + w;
+      parts.push('<text class="ch-xl" x="'+x.toFixed(1)+'" y="'+(B+18)+'" text-anchor="'+anc+'">'+c.txt+'</text>');
+    });
+
+    /* 거래량 */
+    var counts = months.map(function(mi){ return byM[mi] ? byM[mi].length : 0; });
+    var maxC = Math.max.apply(null, counts.concat([1]));
+    var step = N>1 ? PW/(N-1) : PW;
+    var bw = Math.max(2.4, Math.min(8, step*0.56));
+    var vBase = 260, vMax = 26;
+    var lastBar = -1;
+    counts.forEach(function(c,i){ if (c) lastBar = i; });
+    parts.push('<text class="ch-vl" x="0" y="'+(B+44)+'">거래량</text>');
+    parts.push('<line x1="'+L+'" y1="'+vBase+'" x2="'+R+'" y2="'+vBase+'" style="stroke:var(--gg-line-2)" stroke-width="1"/>');
+    months.forEach(function(mi, i){
+      var c = counts[i];
+      if (!c) return;
+      var h = Math.max(3, c/maxC * vMax);
+      var x = X(mi) - bw/2;
+      parts.push('<rect x="'+x.toFixed(1)+'" y="'+(vBase-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+Math.min(2.2, bw/2).toFixed(1)+'" style="fill:'+(i===lastBar ? 'var(--gg-accent)' : 'var(--gg-bar)')+'"/>');
+      if (i === lastBar) parts.push('<text class="ch-vc" x="'+X(mi).toFixed(1)+'" y="'+(vBase-h-4).toFixed(1)+'" text-anchor="middle">'+c+'</text>');
+    });
+
+    /* 월 평균 꺾은선 + 개별 거래 점 */
+    var pts = [];
+    months.forEach(function(mi){
+      if (!byM[mi]) return;
+      var a = Math.round(byM[mi].reduce(function(s,r){ return s+r[1]; },0)/byM[mi].length/100)*100;
+      pts.push({x:X(mi), y:Y(a)});
+    });
+    if (pts.length > 1){
+      var ld = smooth(pts);
+      var ad = ld + ' L'+pts[pts.length-1].x.toFixed(1)+','+B+' L'+pts[0].x.toFixed(1)+','+B+' Z';
+      parts.push('<path d="'+ad+'" fill="url(#'+gid+')"/>');
+    }
+    var dotR = period === 'all' && N > 120 ? 1.9 : (period === 'all' ? 2.5 : 3.1);
+    view.forEach(function(r){
+      parts.push('<circle cx="'+X(miOf(r[0])).toFixed(1)+'" cy="'+Y(r[1]).toFixed(1)+'" r="'+dotR+'" style="fill:var(--gg-dot)" fill-opacity=".92"/>');
+    });
+    if (pts.length > 1){
+      parts.push('<path d="'+smooth(pts)+'" fill="none" style="stroke:var(--gg-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>');
+    }
+
+    /* 최고가 말풍선 */
+    var peak = view.reduce(function(a,b){ return b[1] > a[1] ? b : a; });
+    var px = X(miOf(peak[0])), py = Y(peak[1]);
+    parts.push('<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4.2" style="fill:var(--gg-white);stroke:var(--gg-accent)" stroke-width="2.4"/>');
+    parts.push('<g class="ch-bubble"><rect class="ch-br" rx="10" height="21" style="fill:var(--gg-bubble)"/>'+
+      '<polygon class="ch-bp" style="fill:var(--gg-bubble)"/>'+
+      '<text class="ch-bt" data-x="'+px.toFixed(1)+'" data-y="'+py.toFixed(1)+'">최고 '+fmtP(peak[1])+'</text></g>');
+    el.svg.innerHTML = parts.join('');
+
+    var bt = el.svg.querySelector('.ch-bt');
+    if (bt){
+      var tw = 0;
+      try { tw = bt.getComputedTextLength(); } catch(e){ tw = 0; }
+      if (!tw) tw = bt.textContent.length * 9.5;
+      var bwid = Math.ceil(tw) + 20, bh = 21;
+      var dx = +bt.getAttribute('data-x'), dy = +bt.getAttribute('data-y');
+      var right = Math.min(dx + 12, 304);
+      var left = right - bwid;
+      if (left < L - 6){ left = L - 6; right = left + bwid; }
+      var bottom = dy - 13, top = bottom - bh;
+      if (top < 2){ top = dy + 13; bottom = top + bh; }
+      var r = el.svg.querySelector('.ch-br');
+      r.setAttribute('x', left.toFixed(1)); r.setAttribute('y', top.toFixed(1));
+      r.setAttribute('width', bwid); r.setAttribute('height', bh);
+      bt.setAttribute('x', (left + bwid/2).toFixed(1));
+      bt.setAttribute('y', (top + bh/2 + 3.6).toFixed(1));
+      bt.setAttribute('text-anchor', 'middle');
+      var p = el.svg.querySelector('.ch-bp');
+      if (top < dy) p.setAttribute('points', (dx-4.5).toFixed(1)+','+bottom.toFixed(1)+' '+(dx+4.5).toFixed(1)+','+bottom.toFixed(1)+' '+dx.toFixed(1)+','+(dy-5).toFixed(1));
+      else p.setAttribute('points', (dx-4.5).toFixed(1)+','+top.toFixed(1)+' '+(dx+4.5).toFixed(1)+','+top.toFixed(1)+' '+dx.toFixed(1)+','+(dy+5).toFixed(1));
+    }
+  }
+
+  function bind(){
+    AREAS.forEach(function(area){
+      var btn = area.querySelector('.ch-toggle');
+      var panel = area.querySelector('.ch-panel');
+      if (!btn || !panel) return;
+      var tx = btn.querySelector('.tx');
+      btn.addEventListener('click', function(){
+        var open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+        if (tx) tx.textContent = open ? '시세 그래프 접기' : '매매 시세 그래프 보기';
+        if (open) render(area);
+      });
+      Array.prototype.slice.call(area.querySelectorAll('.seg button')).forEach(function(b){
+        b.addEventListener('click', function(){
+          area.setAttribute('data-period', b.getAttribute('data-period'));
+          Array.prototype.slice.call(area.querySelectorAll('.seg button')).forEach(function(o){ o.setAttribute('aria-selected', String(o === b)); });
+          render(area);
+        });
+      });
+    });
+  }
+
+  function start(){
+    if (!H || !H.complexes){ document.documentElement.classList.add('no-history'); return; }
+    var asOf = asOfNum(), asOfMi = miOf(asOf);
+    AREAS.forEach(function(area){
+      var cx = area.getAttribute('data-cx');
+      var list = H.complexes[cx] || [];
+      var lo = parseFloat(area.getAttribute('data-lo')) * 100;
+      var hi = parseFloat(area.getAttribute('data-hi')) * 100;
+      var rows = [];
+      for (var i=0;i<list.length;i++){ var r=list[i]; if (r[2] >= lo - 0.5 && r[2] <= hi + 0.5) rows.push(r); }
+      rows.sort(function(a,b){ return a[0]-b[0]; });
+      var ctx = {rows:rows, asOf:asOf, asOfMi:asOfMi};
+      ctx.stats = statsFor(rows, asOf);
+      area.__ctx = ctx;
+      paintHead(area, ctx);
+    });
+    bind();
+  }
+
+  if (H) { start(); }
+  else if (window.fetch){
+    fetch('data/history.json', {cache:'no-cache'})
+      .then(function(r){ if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){ H = j; start(); })
+      .catch(function(){ document.documentElement.classList.add('no-history'); });
+  } else { document.documentElement.classList.add('no-history'); }
+
+  window.__renderArea = function(cx, label){
+    var a = document.querySelector('.area[data-cx="'+cx+'"][data-label="'+label+'"]');
+    if (a) render(a);
+  };
+})();
+
+</script>
 </body>
 </html>
