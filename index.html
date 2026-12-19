@@ -667,6 +667,31 @@
   .flip:active{background:rgba(116,55,149,.09)}
   .flip:active svg{transform:rotate(-180deg)}
 
+  /* 시세판 맨 위 '명함 앞면 보기' 바로가기 (v2 · 풀폭 딥퍼플) */
+  .flip-top{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    width:100%;min-height:48px;padding:0 18px;margin:0 0 14px;
+    border:0;border-radius:14px;
+    background:linear-gradient(135deg,#4C1D95 0%,#2E1065 100%);
+    box-shadow:0 12px 22px -14px rgba(46,16,101,.65), inset 0 1px 0 rgba(255,255,255,.20), inset 0 0 0 1px rgba(255,255,255,.08);
+    font-family:inherit;
+    font-size:16px;font-weight:700;letter-spacing:-0.02em;line-height:1;
+    color:#FFFFFF;
+    white-space:nowrap;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .15s ease,background .18s ease;
+  }
+  .flip-top .arw{font-size:18px;font-weight:800;color:#FFFFFF;line-height:1}
+  .flip-top:active{transform:scale(.985);background:linear-gradient(135deg,#3F1682 0%,#240B52 100%);box-shadow:0 6px 14px -12px rgba(46,16,101,.6), inset 0 1px 0 rgba(255,255,255,.16)}
+  @media (prefers-color-scheme: dark){
+    .flip-top{
+      background:linear-gradient(135deg,#5B2BB0 0%,#341472 100%);
+      box-shadow:0 12px 24px -14px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.12);
+    }
+    .flip-top:active{background:linear-gradient(135deg,#4A2096 0%,#2A0F60 100%)}
+  }
+
   /* ================= WIDE ================= */
   @media (min-width:820px){
     body{padding:40px 24px calc(env(safe-area-inset-bottom) + 40px)}
@@ -1053,6 +1078,8 @@
     <!-- ================= BACK ================= -->
     <section class="face" id="back" aria-label="오늘의 시세판">
       <article class="card">
+        <button class="flip-top" type="button" id="toFrontTop" aria-controls="front" aria-expanded="true"><span class="arw" aria-hidden="true">←</span> 명함 앞면 보기</button>
+
         <div class="backhead">
           <div>
             <p class="eyebrow">최근 1개월 실거래</p>
@@ -1283,6 +1310,7 @@
           busy = false;
           document.getElementById('toBack').setAttribute('aria-expanded', String(target === 'back'));
           document.getElementById('toFront').setAttribute('aria-expanded', String(target === 'front'));
+          document.getElementById('toFrontTop').setAttribute('aria-expanded', String(target === 'front'));
           var y = stage.getBoundingClientRect().top + window.pageYOffset - 14;
           window.scrollTo({ top: Math.max(y, 0), behavior: 'smooth' });
         });
@@ -1292,6 +1320,7 @@
 
   document.getElementById('toBack').addEventListener('click', function(){ show('back'); });
   document.getElementById('toFront').addEventListener('click', function(){ show('front'); });
+  document.getElementById('toFrontTop').addEventListener('click', function(){ show('front'); });
 
   /* tabs — 기본은 석수 e편한세상, 한 번에 한 단지만 표시 */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
